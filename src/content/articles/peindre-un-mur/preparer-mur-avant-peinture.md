@@ -40,7 +40,7 @@ Supposons que vous repeigniez la chambre. Au-dessus des plinthes, le chiffon ram
 
 Dans la cuisine, près de la plaque, le même chiffon peut vous raconter autre chose. Si le mur est gras et que la peinture en place est lavable, essayez le produit de nettoyage sur une petite zone peu visible. Respectez la dilution, rincez si la notice le demande et laissez sécher. Le guide pour [lessiver un mur avant de peindre](/peindre-un-mur/lessivage-mur/) détaille le geste.
 
-Sur un mur neuf et poreux, commencez par retirer la poussière à sec. Si un mur reste humide bien après le nettoyage, en revanche, ne passez pas à l’enduit ou à la sous-couche en espérant gagner du temps. C’est l’humidité qu’il faut expliquer, pas la trace qu’il faut cacher.
+Sur un mur neuf et poreux, commencez par retirer la poussière à sec. Si un mur reste humide bien après le nettoyage, en revanche, ne passez pas à l’enduit ou à la sous-couche en espérant gagner du temps. C’est l’humidité qu’il faut expliquer, pas la trace qu’il faut cacher. Dans une salle de bain, la ventilation fait partie du diagnostic : le guide pour [peindre une salle de bain](/peindre-un-mur/peinture-salle-de-bain/) explique comment la vérifier avant de peindre.
 
 ## Faut-il reboucher, lisser ou poncer ?
 

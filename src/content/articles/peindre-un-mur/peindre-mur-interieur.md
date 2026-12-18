@@ -25,7 +25,7 @@ Un mur derrière le canapé et le coin où l’on pose les chaussures ne vivent 
 | Chambre | Le rendu de la teinte vous importe ; vous souhaitez aussi comparer les émissions des produits. | Comparez l’aspect sur un échantillon et lisez séparément l’étiquette « Émissions dans l’air intérieur ». |
 | Couloir ou entrée | Mains, sacs et manteaux passent souvent au même endroit. | Vérifiez la résistance au nettoyage répété, pas seulement la possibilité de passer une éponge de temps en temps. |
 | Cuisine | Près du plan de travail, il peut y avoir des traces de graisse et des projections. À l’autre bout de la pièce, beaucoup moins. | Vérifiez l’usage prévu et les consignes d’entretien du produit pour la zone concernée. |
-| Salle de bain | Un mur exposé à l’air humide n’est pas un mur directement arrosé par la douche. | Vérifiez d’abord que la peinture convient aux pièces humides. Pour une surface régulièrement arrosée, exigez que cet usage soit explicitement prévu : ne le déduisez pas du mot « satiné ». |
+| Salle de bain | Un mur exposé à l’air humide n’est pas un mur directement arrosé par la douche. | Vérifiez d’abord que la peinture convient aux pièces humides. Pour une surface régulièrement arrosée, exigez que cet usage soit explicitement prévu : ne le déduisez pas du mot « satiné ». Le guide pour [peindre une salle de bain](/peindre-un-mur/peinture-salle-de-bain/) détaille le choix, la préparation et la ventilation. |
 
 > En bref : « pour salle de bain » ne répond pas à toutes les questions. Avant d’acheter, demandez-vous si le mur reçoit surtout de la vapeur, quelques éclaboussures ou de l’eau directement et régulièrement.
 
