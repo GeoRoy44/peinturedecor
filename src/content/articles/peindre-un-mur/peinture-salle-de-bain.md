@@ -6,6 +6,7 @@ idPlan: "A008"
 niveau: "soeur"
 parent: "peindre-un-mur"
 date: 2026-12-18
+maj: 2026-12-20
 draft: false
 ---
 
@@ -83,7 +84,7 @@ Si la pièce n’a aucune ventilation ou si elle ne marche manifestement pas, l�
 
 ### Et s’il y a déjà des moisissures ?
 
-Ne les recouvrez pas. Une peinture, même très bien nommée, ne tuera pas ce qui est dessous. Le ministère de l’Écologie conseille de laver sans délai les surfaces contaminées à l’eau de Javel. Suivez les consignes de l’étiquette, portez des gants, aérez pendant le nettoyage et ne mélangez jamais deux produits. Une fois la cause réglée et le mur nettoyé, laissez-le sécher complètement : peindre sur un support humide, c’est le meilleur moyen d’obtenir des cloques. Pour les gestes de remise en état, notre guide pour [préparer un mur avant peinture](/peindre-un-mur/preparer-mur-avant-peinture/) détaille ce qu’il faut faire selon l’état du support. Si le mur est déjà peint, celui pour [repeindre un mur déjà peint](/peindre-un-mur/repeindre-mur-deja-peint/) vous aide à décider si l’ancienne couche peut rester.
+Ne les recouvrez pas. Une peinture, même très bien nommée, ne tuera pas ce qui est dessous. Le ministère de la Santé recommande de se protéger avant de nettoyer (gants, de préférence un masque FFP2 et des lunettes) et déconseille aux personnes sensibles de le faire elles-mêmes. Nettoyez avec une lingette microfibre humidifiée d’un détergent ménager à base de savon, en allant de la zone la plus propre vers la plus sale, puis rincez à l’eau claire, séchez et aérez pendant le nettoyage et le séchage. Une fois la cause réglée et le mur nettoyé, laissez-le sécher complètement : peindre sur un support humide, c’est le meilleur moyen d’obtenir des cloques. Pour les gestes de remise en état, notre guide pour [préparer un mur avant peinture](/peindre-un-mur/preparer-mur-avant-peinture/) détaille ce qu’il faut faire selon l’état du support. Si le mur est déjà peint, celui pour [repeindre un mur déjà peint](/peindre-un-mur/repeindre-mur-deja-peint/) vous aide à décider si l’ancienne couche peut rester. Si l’humidité persiste ou si le mur reste froid, notre guide sur la [peinture anti-humidité](/peindre-un-mur/peinture-anti-humidite/) aide à distinguer condensation, infiltration et remontées capillaires.
 
 > En bref : une peinture ne règle ni une fuite ni une ventilation défaillante. Cherchez la cause, réparez, ventilez, laissez sécher, puis seulement peignez.
 
@@ -126,7 +127,7 @@ Le plafond est la zone qui reçoit la vapeur en premier. Côté peinture plafond
 
 ## Quelle couleur de peinture pour une salle de bain ?
 
-Bonne nouvelle : après tant de rigueur, vous avez enfin le droit de vous amuser. Pour une atmosphère apaisante et lumineuse, Tollens suggère un blanc légèrement teinté, un bleu doux ou un vert d’eau ; pour une pièce plus enveloppante, des tons chauds comme le taupe, le vieux rose ou le terracotta. Ce sont des idées, pas des règles : une petite salle de bain sans fenêtre n’a pas la lumière d’une grande pièce avec velux.
+Bonne nouvelle : après tant de rigueur, vous avez enfin le droit de vous amuser. Pour une atmosphère apaisante et lumineuse, Tollens suggère un blanc légèrement teinté, un bleu doux ou un vert d’eau ; pour une pièce plus envelopante, des tons chauds comme le taupe, le vieux rose ou le terracotta. Ce sont des idées, pas des règles : une petite salle de bain sans fenêtre n’a pas la lumière d’une grande pièce avec velux.
 
 Le conseil qui évite les regrets : testez avant de décider. Appliquez un échantillon sur le mur concerné, regardez-le de jour puis le soir sous votre éclairage habituel. Notre guide pour [peindre un mur en couleur](/peindre-un-mur/peindre-mur-en-couleur/) détaille la méthode, et le [simulateur de peinture](/meilleure-peinture-interieure/simulateur-peinture/) aide à présélectionner quelques teintes avant de passer aux échantillons.
 
@@ -150,7 +151,7 @@ Les fabricants la recommandent pour préparer et protéger le support. Son choix
 
 ### Peut-on peindre sur des moisissures ?
 
-Non. Il faut d’abord traiter la cause (ventilation, fuite), nettoyer les moisissures comme le recommande le ministère de l’Écologie, puis laisser le mur sécher complètement. Peindre par-dessus ne règle rien, et le problème reviendra.
+Non. Il faut d’abord traiter la cause (ventilation, fuite), nettoyer les moisissures comme le recommande le ministère de la Santé (protections, détergent ménager à base de savon, rinçage et séchage), puis laisser le mur sécher complètement. Peindre par-dessus ne règle rien, et le problème reviendra.
 
 ### Combien de temps attendre avant de reprendre des douches ?
 
@@ -162,7 +163,8 @@ Prenez une peinture prévue pour les pièces humides et adaptée aux plafonds, e
 
 ## Sources et repères techniques
 
-- Ministère de la Transition écologique, [Pour un bon air (plaquette qualité de l’air intérieur)](https://www.ecologie.gouv.fr/sites/default/files/documents/dgaln_air_interieur_plaquette_oqai.pdf) — fuites, ventilation, moisissures et aération pendant les travaux.
+- Ministère de la Santé, [Moisissures dans le logement : comment les éviter et les traiter ?](https://sante.gouv.fr/sites/sante-gouv/files/2026-12/moisissures_dans_le_logement-eviter_et_traiter_vf.pdf) — protections et nettoyage des moisissures.
+- Ministère de la Transition écologique, [Pour un bon air (plaquette qualité de l’air intérieur)](https://www.ecologie.gouv.fr/sites/default/files/documents/dgaln_air_interieur_plaquette_oqai.pdf) — fuites, ventilation et aération pendant les travaux.
 - ADEME, [Pourquoi faut-il aérer son logement tous les jours](https://agirpourlatransition.ademe.fr/particuliers/proteger-sante/eviter-polluants/aeration-quotidienne-logement) — aération de la salle de bain après la douche.
 - ADEME, [Choisir un système de ventilation](https://agirpourlatransition.ademe.fr/particuliers/amenager-maison/renover/choisir-systeme-ventilation) — types de VMC.
 - France Rénov’, [Traiter votre logement contre les risques sanitaires](https://france-renov.gouv.fr/pour-un-logement-sain/traiter-votre-logement-contre-les-risques-sanitaires) — peinture au plomb et diagnostic.
