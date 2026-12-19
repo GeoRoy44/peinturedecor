@@ -72,7 +72,7 @@ Sur un plafond sain repeint dans la même teinte, une couche peut suffire si le 
 
 ### Peut-on utiliser une peinture murale au plafond ?
 
-Oui, si le fabricant prévoit cet usage et si la peinture convient à la pièce. Le mat est un bon choix pour atténuer les reflets.
+Oui, si le fabricant prévoit cet usage et si la peinture convient à la pièce. Le mat est un bon choix pour atténuer les reflets. Pour un plafond de salle de bain, voyez notre guide pour [peindre une salle de bain](/peindre-un-mur/peinture-salle-de-bain/).
 
 ### Peut-on peindre un plafond sans escabeau ?
 
