@@ -29,13 +29,13 @@ Non. Sur un mur déjà peint, regardez d’abord si le revêtement tient bien. U
   <h3>Quel support allez-vous peindre ?</h3>
   <details><summary>Placo neuf ou enduit</summary><p>Vérifiez que l’impression est prévue pour ce support. Attendez le séchage de l’enduit et dépoussiérez avant de l’appliquer.</p></details>
   <details><summary>Mur déjà peint, sain et adhérent</summary><p>Vérifiez si la finition autorise l’application directe après préparation. Si vous passez du foncé au clair, une impression opacifiante peut être utile sans être systématique.</p></details>
-  <details><summary>Surface brillante, carrelage ou PVC</summary><p>Vérifiez le nettoyage, le dépolissage éventuel et le primaire exigés par le système de peinture. Une impression pour mur poreux ne remplace pas un primaire d’accrochage.</p></details>
+  <details><summary>Surface brillante, carrelage ou PVC</summary><p>Vérifiez le nettoyage, le dépolissage éventuel et le primaire exigés par le système de peinture. Une impression pour mur poreux ne remplace pas un primaire d’accrochage. Pour le carrelage, le guide pour <a href="/peindre-un-mur/peinture-carrelage/">peindre du carrelage</a> détaille le choix entre primaire et résine.</p></details>
   <details><summary>Mur taché, farineux ou humide</summary><p>Traitez la cause avant de peindre. Sur un fond sain et sec, une impression isolante peut convenir à certaines taches résiduelles ; un fixateur répond au besoin distinct de consolider un fond poudreux compatible.</p></details>
 </section>
 
 ## Quelle sous-couche choisir selon le support ?
 
-Sur une cloison neuve, les plaques et les bandes de joint n’absorbent pas toujours la peinture de la même façon. Choisissez une impression qui cite le type de plaque ou d’enduit dans sa fiche. Dans une salle de bain, vérifiez aussi l’exposition à l’eau : un produit prévu pour une pièce humide ne convient pas forcément à une zone soumise aux projections.
+Sur une cloison neuve, les plaques et les bandes de joint n’absorbent pas toujours la peinture de la même façon. Choisissez une impression qui cite le type de plaque ou d’enduit dans sa fiche. Dans une salle de bain, vérifiez aussi l’exposition à l’eau : un produit prévu pour une pièce humide ne convient pas forcément à une zone soumise aux projections. Le guide pour [peindre une salle de bain](/peindre-un-mur/peinture-salle-de-bain/) détaille ces cas.
 
 Sur le bois, vérifiez la compatibilité avec l’essence et, si nécessaire, la capacité du primaire à limiter les remontées de tanins. Sur le métal, vérifiez les matériaux admis et la protection anticorrosion si le chantier l’exige. En présence d’une auréole qui revient, recherchez d’abord la cause : une sous-couche ne répare ni une infiltration ni un défaut de ventilation.
 
