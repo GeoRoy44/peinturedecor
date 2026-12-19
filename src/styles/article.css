@@ -18,6 +18,11 @@
 .prose th { background: var(--sauge); color: var(--chaux); font-weight: 600; }
 .prose tr:last-child td { border-bottom: 0; }
 
+.article__figure { margin: 1.8rem 0; }
+.article__figure img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+.article__figure figcaption { margin-top: .6rem; font-size: .88rem; line-height: 1.5; color: var(--sauge-fonce); }
+.article__figure figcaption a { color: var(--sauge-fonce); }
+
 .article__cta {
   margin-top: 3rem; padding: 2rem; border-radius: var(--radius-lg);
   background: var(--grad-sauge); color: var(--chaux);

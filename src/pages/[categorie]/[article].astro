@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DiagnosticHumidite from '../../components/DiagnosticHumidite.astro';
 import '../../styles/article.css';
 import { render } from 'astro:content';
 import { categories } from '../../data/categories';
@@ -46,6 +47,7 @@ const fil = {
           {entry.data.maj && <> · mis à jour le <time datetime={entry.data.maj.toISOString()}>{dateFr.format(entry.data.maj)}</time></>}
         </p>
       </header>
+      {entry.data.widget === 'diagnostic-humidite' && <DiagnosticHumidite />}
       <div class="prose">
         <Content />
       </div>

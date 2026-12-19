@@ -1,0 +1,255 @@
+---
+import '../styles/diagnostic-humidite.css';
+
+const questions = [
+  {
+    id: 'lieu',
+    titre: '1. Où voyez-vous l’humidité ?',
+    options: [
+      { v: 'angle', t: 'Dans un angle, derrière un meuble ou sur un mur extérieur froid' },
+      { v: 'ouvrant', t: 'Près d’une fenêtre, d’une façade ou sous le toit' },
+      { v: 'bas', t: 'En bas du mur, au contact du sol' },
+      { v: 'eau', t: 'Près d’une arrivée d’eau, d’une douche ou d’une canalisation' },
+      { v: 'plafond', t: 'Au plafond, sous une salle d’eau ou un étage' }
+    ]
+  },
+  {
+    id: 'moment',
+    titre: '2. Quand apparaît-elle ?',
+    options: [
+      { v: 'hiver', t: 'Surtout l’hiver, après les douches ou la cuisine' },
+      { v: 'pluie', t: 'Après la pluie' },
+      { v: 'toujours', t: 'Toute l’année, même par temps sec' },
+      { v: 'grandit', t: 'La tache grandit sans pluie ni douche' },
+      { v: 'inconnu', t: 'Je ne sais pas' }
+    ]
+  },
+  {
+    id: 'aspect',
+    titre: '3. Qu’observez-vous sur le mur ?',
+    options: [
+      { v: 'noir', t: 'Points noirs ou moisissures' },
+      { v: 'aureole', t: 'Une auréole ou une tache jaunâtre qui s’étend' },
+      { v: 'blanc', t: 'Des dépôts blancs ou un enduit qui s’effrite' },
+      { v: 'cloque', t: 'De la peinture qui cloque ou s’écaille' },
+      { v: 'aucun', t: 'Rien de particulier' }
+    ]
+  }
+];
+---
+<noscript>
+  <p class="diag-noscript">Le diagnostic express demande JavaScript. En résumé : condensation (angles, buée, points noirs), infiltration (près des ouvertures, après la pluie), remontées capillaires (bas du mur, dépôts blancs) ou fuite (près d’une arrivée d’eau). Dans tous les cas, traitez la cause avant de peindre.</p>
+</noscript>
+
+<section class="diag" data-diag aria-labelledby="diag-titre" hidden>
+  <span class="hero__kicker">Outil gratuit</span>
+  <h2 id="diag-titre">D’où vient l’humidité de votre mur ?</h2>
+  <p class="diag__intro">Répondez à trois questions pour savoir dans quel sens chercher. Cet outil oriente, il ne remplace pas un diagnostic de bâtiment.</p>
+
+  <form class="diag__form" novalidate>
+    {questions.map((q) => (
+      <fieldset class="diag__question">
+        <legend>{q.titre}</legend>
+        <div class="diag__options">
+          {q.options.map((o) => (
+            <label class="diag__option">
+              <input type="radio" name={q.id} value={o.v} />
+              <span>{o.t}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+
+    <label class="diag__alerte-option">
+      <input type="checkbox" name="alerte" value="oui" />
+      <span>Un plafond se déforme, ou l’eau s’approche d’une installation électrique.</span>
+    </label>
+
+    <div class="diag__actions">
+      <button type="submit" class="btn btn--sauge">Voir la piste la plus probable <span class="btn__fleche" aria-hidden="true">→</span></button>
+      <button type="reset" class="btn btn--ghost" data-reset>Recommencer</button>
+    </div>
+  </form>
+
+  <p class="diag__message" data-message role="status" hidden></p>
+  <div class="diag__resultat" data-resultat tabindex="-1" aria-live="polite" hidden></div>
+</section>
+
+<script>
+  type Cause = 'condensation' | 'infiltration' | 'capillarite' | 'fuite';
+  type Lien = { href: string; texte: string };
+  type Resultat = { titre: string; resume: string; faire: string[]; peinture: string; liens: Lien[] };
+
+  const racine = document.querySelector<HTMLElement>('[data-diag]');
+  if (racine) {
+    racine.hidden = false;
+    const emplacement = document.querySelector<HTMLElement>('[data-diag-emplacement]');
+    if (emplacement) emplacement.replaceWith(racine);
+
+    const poids: Record<string, Partial<Record<Cause, number>>> = {
+      angle: { condensation: 3 },
+      ouvrant: { infiltration: 3, condensation: 1 },
+      bas: { capillarite: 3, fuite: 1 },
+      eau: { fuite: 3, condensation: 1 },
+      plafond: { fuite: 2, infiltration: 2 },
+      hiver: { condensation: 2 },
+      pluie: { infiltration: 3 },
+      toujours: { capillarite: 2, fuite: 1 },
+      grandit: { fuite: 3 },
+      noir: { condensation: 2 },
+      aureole: { infiltration: 1, fuite: 2 },
+      blanc: { capillarite: 3 },
+      cloque: { condensation: 1, infiltration: 1, capillarite: 1, fuite: 1 }
+    };
+
+    const liensCommuns: Lien[] = [
+      { href: '/peindre-un-mur/preparer-mur-avant-peinture/', texte: 'Préparer un mur avant peinture' },
+      { href: '/peintre-en-batiment/', texte: 'Trouver un peintre en bâtiment' }
+    ];
+
+    const resultats: Record<Cause | 'indetermine', Resultat> = {
+      condensation: {
+        titre: 'Condensation probable',
+        resume: 'La vapeur d’eau de la pièce semble se déposer sur une paroi froide.',
+        faire: [
+          'Faites tourner la ventilation et aérez après les douches et la cuisine.',
+          'Vérifiez si le mur est froid : paroi extérieure, angle, pont thermique.',
+          'Nettoyez les moisissures avec gants, masque FFP2 et lunettes, puis laissez sécher.'
+        ],
+        peinture: 'Une fois la ventilation corrigée et le mur sec, une peinture anti-moisissure, anti-condensation ou pour pièces humides peut compléter le traitement.',
+        liens: [{ href: '/peindre-un-mur/peinture-salle-de-bain/', texte: 'Peindre une salle de bain' }, ...liensCommuns]
+      },
+      infiltration: {
+        titre: 'Infiltration possible',
+        resume: 'L’eau semble entrer par un défaut : toiture, façade, fenêtre ou raccord.',
+        faire: [
+          'Repérez le passage de l’eau et notez quand la tache évolue.',
+          'Faites réparer l’entrée d’eau avant d’acheter un produit.',
+          'Laissez le mur sécher complètement.'
+        ],
+        peinture: 'Ne peignez pas tant que l’eau entre. Après réparation et séchage, vous pourrez repeindre avec un produit adapté à la pièce.',
+        liens: liensCommuns
+      },
+      capillarite: {
+        titre: 'Remontées capillaires possibles',
+        resume: 'L’eau du sol semble monter dans un matériau poreux, en pied de mur.',
+        faire: [
+          'Ne recouvrez pas : un enduit ou une peinture étanche peut bloquer l’évaporation sans arrêter l’arrivée d’eau.',
+          'Faites examiner le mur par un professionnel du bâtiment avant tout traitement.',
+          'Prenez des photos datées du pied de mur.'
+        ],
+        peinture: 'Pas de peinture avant diagnostic. Le choix du produit vient après le traitement de la cause.',
+        liens: liensCommuns
+      },
+      fuite: {
+        titre: 'Fuite possible',
+        resume: 'La tache semble liée à une arrivée d’eau, à un équipement ou à une canalisation.',
+        faire: [
+          'Si l’eau coule, coupez l’arrivée d’eau et prévenez les personnes concernées.',
+          'Faites rechercher la fuite par un professionnel.',
+          'Attendez le séchage complet avant toute remise en état.'
+        ],
+        peinture: 'Ne peignez pas : tant que la fuite existe, la peinture cloquera.',
+        liens: liensCommuns
+      },
+      indetermine: {
+        titre: 'Plusieurs causes restent possibles',
+        resume: 'Vos réponses ne suffisent pas pour trancher, et c’est normal : une tache seule ne prouve pas son origine.',
+        faire: [
+          'Notez le lieu, la date, la météo et vos usages (douches, cuisine, aération).',
+          'Prenez une photo d’ensemble et une photo de détail.',
+          'Faites un examen croisé de la ventilation et des ouvertures avant de choisir un produit.'
+        ],
+        peinture: 'Attendez d’avoir identifié la cause avant d’acheter de la peinture.',
+        liens: liensCommuns
+      }
+    };
+
+    const form = racine.querySelector<HTMLFormElement>('.diag__form')!;
+    const zone = racine.querySelector<HTMLElement>('[data-resultat]')!;
+    const message = racine.querySelector<HTMLElement>('[data-message]')!;
+
+    const el = (balise: string, texte?: string, classe?: string) => {
+      const n = document.createElement(balise);
+      if (texte) n.textContent = texte;
+      if (classe) n.className = classe;
+      return n;
+    };
+
+    const liste = (items: string[]) => {
+      const ul = el('ul');
+      items.forEach((t) => ul.appendChild(el('li', t)));
+      return ul;
+    };
+
+    const noms: Record<Cause, string> = {
+      condensation: 'la condensation',
+      infiltration: 'une infiltration',
+      capillarite: 'des remontées capillaires',
+      fuite: 'une fuite'
+    };
+
+    const afficher = (donnees: FormData) => {
+      const totaux: Record<Cause, number> = { condensation: 0, infiltration: 0, capillarite: 0, fuite: 0 };
+      ['lieu', 'moment', 'aspect'].forEach((champ) => {
+        const w = poids[String(donnees.get(champ) ?? '')];
+        if (w) (Object.keys(w) as Cause[]).forEach((c) => { totaux[c] += w[c] ?? 0; });
+      });
+      const classement = (Object.keys(totaux) as Cause[]).sort((a, b) => totaux[b] - totaux[a]);
+      const [premier, second] = classement;
+      const clair = totaux[premier] >= 3 && totaux[premier] > totaux[second];
+      const r = clair ? resultats[premier] : resultats.indetermine;
+
+      zone.replaceChildren();
+      if (donnees.get('alerte')) {
+        const u = el('div', undefined, 'diag__urgence');
+        u.setAttribute('role', 'alert');
+        u.appendChild(el('strong', 'Mettez-vous en sécurité d’abord. '));
+        u.appendChild(document.createTextNode('Éloignez les personnes de la zone, ne démontez rien pour regarder et faites intervenir un professionnel ou les services compétents.'));
+        zone.appendChild(u);
+      }
+      const titre = el('h3', r.titre);
+      zone.appendChild(titre);
+      zone.appendChild(el('p', r.resume));
+      if (clair && totaux[second] > 0 && totaux[premier] - totaux[second] <= 1) {
+        zone.appendChild(el('p', `Une autre piste reste possible : ${noms[second]}.`));
+      }
+      zone.appendChild(el('h4', 'À faire d’abord'));
+      zone.appendChild(liste(r.faire));
+      zone.appendChild(el('h4', 'Et la peinture ?'));
+      zone.appendChild(el('p', r.peinture));
+      const ul = el('ul', undefined, 'diag__liens');
+      r.liens.forEach((l) => {
+        const li = el('li');
+        const a = el('a', l.texte);
+        a.setAttribute('href', l.href);
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      zone.appendChild(ul);
+      zone.appendChild(el('p', 'Cette lecture oriente : plusieurs causes peuvent coexister, et un professionnel doit confirmer en cas de doute.', 'diag__mention'));
+      zone.hidden = false;
+      zone.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const donnees = new FormData(form);
+      if (!donnees.get('lieu')) {
+        message.textContent = 'Répondez au moins à la première question.';
+        message.hidden = false;
+        zone.hidden = true;
+        return;
+      }
+      message.hidden = true;
+      afficher(donnees);
+    });
+
+    form.addEventListener('reset', () => {
+      zone.hidden = true;
+      zone.replaceChildren();
+      message.hidden = true;
+    });
+  }
+</script>
