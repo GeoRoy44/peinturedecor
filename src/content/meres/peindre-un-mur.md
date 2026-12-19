@@ -5,7 +5,7 @@ description: "Calculez la quantité de peinture, préparez le support et appliqu
 motCle: "peindre un mur"
 idPlan: "A001"
 date: 2026-10-28
-maj: 2026-12-18
+maj: 2026-12-19
 ---
 
 Pour peindre un mur, vérifiez d’abord son état. Protégez ensuite la pièce, préparez le support et appliquez la peinture des bords vers le centre. Au rouleau, raccordez chaque zone à la précédente tant que son bord est frais : vous éviterez ainsi de marquer la jonction.
@@ -40,6 +40,7 @@ Le mur doit être propre, sec, stable et compatible avec la finition. Il n’est
 <details><summary>Mur déjà peint, sain ou légèrement sale</summary><p>Dépoussiérez. Si la finition est lavable mais grasse, <a href="/peindre-un-mur/lessivage-mur/">lessivez le mur</a> puis laissez sécher. Vérifiez si la nouvelle finition autorise l’application directe sur l’ancien revêtement. Consultez le guide pour <a href="/peindre-un-mur/repeindre-mur-deja-peint/">repeindre un mur déjà peint</a> si vous hésitez sur la préparation.</p></details>
 <details><summary>Placo neuf ou mur fraîchement enduit</summary><p>Vérifiez l’état des joints et le séchage de l’enduit. Dépoussiérez et choisissez une <a href="/peindre-un-mur/sous-couche-peinture/">impression compatible avec le support</a> si le système le demande. Le guide pour <a href="/peindre-un-mur/peindre-mur-neuf/">peindre un mur en placo neuf</a> explique comment distinguer un joint en relief d’une différence d’absorption.</p></details>
 <details><summary>Trous, fissures ou petites irrégularités</summary><p>Rebouchez les défauts localisés. Pour des irrégularités superficielles étendues, consultez le <a href="/peindre-un-mur/enduit-de-lissage/">guide de l’enduit de lissage</a>. Respectez le séchage avant de poncer si nécessaire, puis dépoussiérez.</p></details>
+<details><summary>Carrelage ou faïence</summary><p>Un carreau lisse n’accroche pas comme un mur peint : dégraissez-le à fond et choisissez un produit prévu pour ce support. Le guide pour <a href="/peindre-un-mur/peinture-carrelage/">peindre du carrelage</a> explique le choix entre primaire et laque ou résine.</p></details>
 <details><summary>Humidité, peinture qui s’écaille ou fond friable</summary><p>Ne recouvrez pas le problème. Identifiez la cause de l’humidité ou de la mauvaise adhérence. En cas de suspicion de plomb, ne poncez ni ne grattez avant une évaluation professionnelle. Pour une salle de bain, le guide pour <a href="/peindre-un-mur/peinture-salle-de-bain/">peindre une salle de bain</a> détaille la ventilation et le choix de la peinture.</p></details>
 </section>
 

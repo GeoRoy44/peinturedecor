@@ -132,7 +132,7 @@ Le conseil qui évite les regrets : testez avant de décider. Appliquez un écha
 
 ## Et si la salle de bain est carrelée ?
 
-Peindre un mur et peindre du carrelage, ce n’est pas la même histoire. Sur une surface lisse, les fabricants demandent d’abord un primaire d’adhérence, puis une laque satinée lessivable ; pour un sol carrelé, ils orientent vers une peinture spécifique pour sol. Si votre projet est de rénover de la faïence plutôt que des murs, ce guide n’est que le début de l’histoire : la peinture carrelage mérite son propre article.
+Peindre un mur et peindre du carrelage, ce n’est pas la même histoire. Sur une surface lisse, les fabricants demandent d’abord un primaire d’adhérence, puis une laque satinée lessivable ; pour un sol carrelé, ils orientent vers une peinture spécifique pour sol. Si votre projet est de rénover de la faïence plutôt que des murs, notre guide pour [peindre du carrelage](/peindre-un-mur/peinture-carrelage/) détaille le choix du produit, la préparation et l’application.
 
 ## Quand faire appel à un peintre ?
 
