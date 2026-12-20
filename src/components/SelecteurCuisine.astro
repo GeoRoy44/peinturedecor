@@ -1,0 +1,236 @@
+---
+import '../styles/diagnostic-humidite.css';
+
+const surfaces = [
+  { v: 'mur-expose', t: 'Un mur près de l’évier ou de la plaque de cuisson' },
+  { v: 'mur-eloigne', t: 'Un mur éloigné de la cuisson' },
+  { v: 'plafond', t: 'Le plafond' },
+  { v: 'credence', t: 'Une crédence en carrelage' },
+  { v: 'meubles', t: 'Des façades de meubles (mélaminé, bois)' },
+  { v: 'plan', t: 'Un plan de travail' }
+];
+
+const etats = [
+  { v: 'propre', t: 'Sain, propre, déjà peint' },
+  { v: 'gras', t: 'Gras, jauni ou taché de projections' },
+  { v: 'humide', t: 'Taches d’humidité, moisissures ou peinture qui cloque' },
+  { v: 'ancien', t: 'Logement d’avant 1949 avec une vieille peinture' },
+  { v: 'neuf', t: 'Neuf ou nu (enduit, plâtre, carrelage)' }
+];
+---
+<noscript>
+  <p class="diag-noscript">Le sélecteur demande JavaScript. En résumé : acrylique satinée lessivable sur les murs exposés, mat lessivable au plafond, sous-couche d’accroche puis peinture spéciale sur carrelage, peinture dédiée sur meubles et plan de travail. Dégraissez toujours avant de peindre.</p>
+</noscript>
+
+<section class="diag" data-sel aria-labelledby="sel-titre" hidden>
+  <span class="hero__kicker">Outil gratuit</span>
+  <h2 id="sel-titre">Quelle peinture pour quelle surface de cuisine ?</h2>
+  <p class="diag__intro">Répondez à deux questions pour savoir quel type de peinture et quelle préparation viser. Cet outil oriente : la fiche technique du produit fait foi.</p>
+
+  <form class="diag__form" novalidate>
+    <fieldset class="diag__question">
+      <legend>1. Que voulez-vous peindre ?</legend>
+      <div class="diag__options">
+        {surfaces.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="surface" value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>2. Dans quel état est le support ?</legend>
+      <div class="diag__options">
+        {etats.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="etat" value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="diag__actions">
+      <button type="submit" class="btn btn--sauge">Voir la peinture adaptée <span class="btn__fleche" aria-hidden="true">→</span></button>
+      <button type="reset" class="btn btn--ghost" data-reset>Recommencer</button>
+    </div>
+  </form>
+
+  <p class="diag__message" data-message role="status" hidden></p>
+  <div class="diag__resultat" data-resultat tabindex="-1" aria-live="polite" hidden></div>
+</section>
+
+<script>
+  type Lien = { href: string; texte: string };
+  type Fiche = { titre: string; peinture: string; faire: string[]; liens: Lien[] };
+  type Note = { texte: string; liens: Lien[] };
+
+  const racine = document.querySelector<HTMLElement>('[data-sel]');
+  if (racine) {
+    racine.hidden = false;
+    const emplacement = document.querySelector<HTMLElement>('[data-sel-emplacement]');
+    if (emplacement) emplacement.replaceWith(racine);
+
+    const lessivage: Lien = { href: '/peindre-un-mur/lessivage-mur/', texte: 'Lessiver un mur avant de peindre' };
+    const sousCouche: Lien = { href: '/peindre-un-mur/sous-couche-peinture/', texte: 'Choisir une sous-couche' };
+    const preparer: Lien = { href: '/peindre-un-mur/preparer-mur-avant-peinture/', texte: 'Préparer un mur avant peinture' };
+    const sansTraces: Lien = { href: '/peindre-un-mur/peindre-mur-sans-traces/', texte: 'Peindre sans traces' };
+    const plafond: Lien = { href: '/peindre-un-mur/peindre-un-plafond/', texte: 'Peindre un plafond' };
+    const carrelage: Lien = { href: '/peindre-un-mur/peinture-carrelage/', texte: 'Peindre du carrelage' };
+    const humidite: Lien = { href: '/peindre-un-mur/peinture-anti-humidite/', texte: 'Peinture anti-humidité' };
+    const peintre: Lien = { href: '/peintre-en-batiment/', texte: 'Trouver un peintre en bâtiment' };
+
+    const fiches: Record<string, Fiche> = {
+      'mur-expose': {
+        titre: 'Mur près de l’évier ou de la cuisson',
+        peinture: 'Acrylique satinée lessivable, formule cuisine ou pièces humides. Sur le pot, cherchez une classe d’abrasion humide 1 ou 2 (norme NF EN 13300).',
+        faire: [
+          'Dégraissez et lessivez de bas en haut, rincez, laissez sécher.',
+          'Rebouchez les trous et fissures, poncez légèrement, dépoussiérez.',
+          'Posez une sous-couche si la fiche l’indique, puis deux couches de finition.'
+        ],
+        liens: [lessivage, sousCouche, sansTraces]
+      },
+      'mur-eloigne': {
+        titre: 'Mur éloigné de la cuisson',
+        peinture: 'Satiné ou velours lessivable. Zolpan accepte un mat sur les zones éloignées quand le mur est en bon état ; Tollens déconseille le mat au mur.',
+        faire: [
+          'Dégraissez et lessivez, rincez, laissez sécher.',
+          'Rebouchez et poncez légèrement les défauts : un satiné les met en valeur.',
+          'Posez une sous-couche si la fiche l’indique, puis deux couches de finition.'
+        ],
+        liens: [lessivage, preparer]
+      },
+      plafond: {
+        titre: 'Plafond de cuisine',
+        peinture: 'Mat lessivable résistant à l’humidité. La fiche doit annoncer l’usage plafond de pièce humide.',
+        faire: [
+          'Dégraissez le plafond : il reçoit la vapeur et les fumées.',
+          'Peignez le plafond avant les murs.',
+          'Appliquez deux couches croisées, sans reprise visible.'
+        ],
+        liens: [plafond, lessivage]
+      },
+      credence: {
+        titre: 'Crédence en carrelage',
+        peinture: 'Sous-couche d’accroche pour carrelage, puis laque ou peinture spéciale carrelage. Derrière la plaque, choisissez une fiche qui annonce une tenue à la chaleur.',
+        faire: [
+          'Vérifiez que les carreaux sont bien collés et les joints en bon état.',
+          'Dégraissez longuement, rincez, laissez sécher.',
+          'Protégez plan de travail et façades au ruban, appliquez deux couches et respectez le délai avant nettoyage.'
+        ],
+        liens: [carrelage]
+      },
+      meubles: {
+        titre: 'Façades de meubles',
+        peinture: 'Peinture ou laque dédiée aux meubles, avec sous-couche si la fiche l’indique.',
+        faire: [
+          'Démontez poignées et façades, dégraissez avec un nettoyant adapté au support.',
+          'Poncez légèrement (grain autour de 180), puis dépoussiérez.',
+          'Appliquez deux couches fines et laissez durcir plusieurs jours avant de remonter.'
+        ],
+        liens: [sousCouche]
+      },
+      plan: {
+        titre: 'Plan de travail',
+        peinture: 'Un produit dédié au plan de travail : cet usage doit être écrit sur la fiche technique.',
+        faire: [
+          'Dégraissez soigneusement le plan de travail.',
+          'Suivez à la lettre la préparation et le délai de durcissement de la fiche.',
+          'En cas de doute sur la tenue aux chocs et à la chaleur, demandez conseil au fabricant.'
+        ],
+        liens: []
+      }
+    };
+
+    const notes: Record<string, Note> = {
+      gras: {
+        texte: 'Support gras : le dégraissage passe avant tout, car la graisse empêche la peinture d’accrocher.',
+        liens: [lessivage]
+      },
+      humide: {
+        texte: 'Ne peignez pas tant que la cause de l’humidité n’est pas traitée et que le mur n’est pas sec.',
+        liens: [humidite]
+      },
+      ancien: {
+        texte: 'Avant 1949, les peintures peuvent contenir du plomb : ne poncez pas à sec, lessivez, appliquez une couche d’impression, et demandez un avis professionnel si la peinture est dégradée.',
+        liens: [peintre]
+      },
+      neuf: {
+        texte: 'Support neuf ou nu : une sous-couche est indispensable pour bloquer le fond avant la finition.',
+        liens: [sousCouche]
+      }
+    };
+
+    const form = racine.querySelector<HTMLFormElement>('.diag__form')!;
+    const zone = racine.querySelector<HTMLElement>('[data-resultat]')!;
+    const message = racine.querySelector<HTMLElement>('[data-message]')!;
+
+    const el = (balise: string, texte?: string, classe?: string) => {
+      const n = document.createElement(balise);
+      if (texte) n.textContent = texte;
+      if (classe) n.className = classe;
+      return n;
+    };
+
+    const liste = (items: string[]) => {
+      const ul = el('ul');
+      items.forEach((t) => ul.appendChild(el('li', t)));
+      return ul;
+    };
+
+    const afficher = (surface: string, etat: string) => {
+      const f = fiches[surface];
+      const n = notes[etat];
+      zone.replaceChildren();
+      zone.appendChild(el('h3', f.titre));
+      zone.appendChild(el('h4', 'Quelle peinture ?'));
+      zone.appendChild(el('p', f.peinture));
+      zone.appendChild(el('h4', 'À faire d’abord'));
+      zone.appendChild(liste(f.faire));
+      if (n) {
+        zone.appendChild(el('h4', 'Selon l’état du support'));
+        zone.appendChild(el('p', n.texte));
+      }
+      const liens: Lien[] = [...f.liens];
+      if (n) n.liens.forEach((l) => { if (!liens.some((x) => x.href === l.href)) liens.push(l); });
+      if (liens.length > 0) {
+        const ul = el('ul', undefined, 'diag__liens');
+        liens.forEach((l) => {
+          const li = el('li');
+          const a = el('a', l.texte);
+          a.setAttribute('href', l.href);
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        zone.appendChild(ul);
+      }
+      zone.appendChild(el('p', 'Cette lecture oriente : la fiche technique du produit choisi fait foi.', 'diag__mention'));
+      zone.hidden = false;
+      zone.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const donnees = new FormData(form);
+      const surface = String(donnees.get('surface') ?? '');
+      const etat = String(donnees.get('etat') ?? '');
+      if (!surface) {
+        message.textContent = 'Choisissez au moins la surface à peindre.';
+        message.hidden = false;
+        zone.hidden = true;
+        return;
+      }
+      message.hidden = true;
+      afficher(surface, etat);
+    });
+
+    form.addEventListener('reset', () => {
+      zone.hidden = true;
+      zone.replaceChildren();
+      message.hidden = true;
+    });
+  }
+</script>
