@@ -6,6 +6,7 @@ idPlan: "A009"
 niveau: "soeur"
 parent: "peindre-un-mur"
 date: 2026-12-18
+maj: 2026-12-20
 draft: false
 ---
 
@@ -109,7 +110,7 @@ La question est toujours la même : reçoit-il de la vapeur, des éclaboussures 
 
 ### Peinture carrelage cuisine et crédence
 
-Près de la plaque, la graisse est l’ennemi numéro un : un dégraissage insuffisant est la cause la plus probable d’un écaillage. La fiche Procom cite la crédence et le plan de travail parmi les surfaces concernées. Pour tout ce qui touche à l’alimentaire, vérifiez ce que le fabricant dit de la compatibilité avec le contact des aliments avant de choisir un produit.
+Près de la plaque, la graisse est l’ennemi numéro un : un dégraissage insuffisant est la cause la plus probable d’un écaillage. La fiche Procom cite la crédence et le plan de travail parmi les surfaces concernées. Pour tout ce qui touche à l’alimentaire, vérifiez ce que le fabricant dit de la compatibilité avec le contact des aliments avant de choisir un produit. Pour les murs, le plafond, les meubles et le choix de la couleur de la pièce, notre guide pour [peindre une cuisine](/peindre-un-mur/peinture-cuisine/) complète ce chapitre.
 
 ### Peinture carrelage sol
 

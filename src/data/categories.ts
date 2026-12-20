@@ -35,6 +35,8 @@ export const categories: Categorie[] = [
       { mc: 'lessivage mur', volume: 1900 },
       { mc: 'peindre un plafond', volume: 6600 },
       { mc: 'peinture salle de bain', volume: 9900 },
+      { mc: 'peinture cuisine', volume: 5400 },
+      { mc: 'peinture meuble cuisine', volume: 3600 },
       { mc: 'repeindre un meuble', volume: 590 },
       { mc: 'peinture qui cloque', volume: 1000 },
       { mc: 'peindre soi même ou peintre', volume: null }
