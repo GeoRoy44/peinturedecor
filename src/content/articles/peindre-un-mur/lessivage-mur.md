@@ -6,6 +6,7 @@ idPlan: "A002"
 niveau: "fille"
 parent: "peindre-un-mur"
 date: 2026-10-28
+maj: 2026-12-20
 draft: false
 ---
 
@@ -86,7 +87,7 @@ Un mur de chambre légèrement poussiéreux ne demande pas le même traitement q
 
 ### Dégraisser un mur de cuisine
 
-La cuisine concentre les graisses de cuisson, surtout autour de la plaque et de la hotte. Le lessivage s'y fait en deux passages, avec une solution un peu plus dosée dans la limite indiquée par le fabricant, puis un rinçage soigné. **Les cristaux de soude montrent ici tout leur intérêt**, à condition de porter gants et lunettes. Pour la finition, notre guide aide à [choisir une peinture selon la pièce et l'exposition du mur](/peindre-un-mur/peindre-mur-interieur/).
+La cuisine concentre les graisses de cuisson, surtout autour de la plaque et de la hotte. Le lessivage s'y fait en deux passages, avec une solution un peu plus dosée dans la limite indiquée par le fabricant, puis un rinçage soigné. **Les cristaux de soude montrent ici tout leur intérêt**, à condition de porter gants et lunettes. Pour la finition, notre guide aide à [choisir une peinture selon la pièce et l'exposition du mur](/peindre-un-mur/peindre-mur-interieur/). Pour tout le chantier de la pièce (peinture lessivable, plafond, crédence, meubles), voir notre guide pour [peindre une cuisine](/peindre-un-mur/peinture-cuisine/).
 
 ### Un mur noirci par la fumée ou jauni par le tabac
 

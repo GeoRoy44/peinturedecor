@@ -50,7 +50,7 @@ La preuve ? Certaines fiches techniques affichent « classe 1 » avec une destin
 
 Ces mentions vous disent que la formule est pensée pour les pièces humides. C’est un vrai plus sur un mur sain et sec. Mais une peinture anti-moisissure pour salle de bain n’est pas une VMC : si la vapeur n’est pas évacuée ou si une fuite alimente le mur, la peinture ne réglera pas le problème à votre place. Elle ne le cachera que quelque temps, avec le sourire.
 
-Si vous hésitez encore entre mat, velours et satiné pour d’autres pièces, notre guide pour [choisir une peinture selon la pièce](/peindre-un-mur/peindre-mur-interieur/) compare les aspects pièce par pièce.
+Si vous hésitez encore entre mat, velours et satiné pour d’autres pièces, notre guide pour [choisir une peinture selon la pièce](/peindre-un-mur/peindre-mur-interieur/) compare les aspects pièce par pièce. Pour la cuisine, où la graisse s’ajoute à la vapeur, voir notre guide pour [peindre une cuisine](/peindre-un-mur/peinture-cuisine/).
 
 > En bref : pour une salle de bain, cherchez une peinture acrylique prévue pour les pièces humides et lessivable. Lisez l’usage prévu avant la note de lessivabilité, et exigez la mention « douche » si votre mur est arrosé en direct.
 
