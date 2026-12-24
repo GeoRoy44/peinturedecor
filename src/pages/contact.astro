@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Contact | PeintureDécor.fr"
+  description="Contactez l’équipe de PeintureDécor.fr par e-mail pour une question, une correction ou une demande de partenariat."
+>
+  <article class="section contact">
+    <div class="container contact__contenu">
+      <h1>Contact</h1>
+      <p>Une question sur un guide, une erreur à signaler ou une proposition de partenariat ? Écrivez-nous par e-mail.</p>
+
+      <h2>Adresse e-mail</h2>
+      <p><a href="mailto:contact.media.partenaire@gmail.com">contact.media.partenaire@gmail.com</a></p>
+
+      <p>Votre adresse e-mail n’est utilisée que pour répondre à votre demande. Pour en savoir plus, consultez nos <a href="/mentions-legales/">mentions légales</a>.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .contact__contenu { max-width: 78ch; }
+  .contact h1 { margin-bottom: 1rem; }
+  .contact h2 { margin-top: 2rem; margin-bottom: .5rem; font-size: 1.25rem; }
+  .contact p { margin-bottom: 1rem; line-height: 1.7; }
+  .contact a { color: #0c4023; text-decoration: underline; text-underline-offset: .2em; }
+  .contact a:hover { color: #1e2424; }
+</style>
