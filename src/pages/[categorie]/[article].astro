@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import DiagnosticHumidite from '../../components/DiagnosticHumidite.astro';
 import SelecteurCuisine from '../../components/SelecteurCuisine.astro';
+import SelecteurMeuble from '../../components/SelecteurMeuble.astro';
 import '../../styles/article.css';
 import { render } from 'astro:content';
 import { categories } from '../../data/categories';
@@ -50,6 +51,7 @@ const fil = {
       </header>
       {entry.data.widget === 'diagnostic-humidite' && <DiagnosticHumidite />}
       {entry.data.widget === 'selecteur-cuisine' && <SelecteurCuisine />}
+      {entry.data.widget === 'selecteur-meuble' && <SelecteurMeuble />}
       <div class="prose">
         <Content />
       </div>

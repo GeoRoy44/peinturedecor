@@ -1,0 +1,218 @@
+---
+import '../styles/diagnostic-humidite.css';
+
+const supports = [
+  { v: 'melamine', t: 'Mélaminé ou stratifié (film plastique sur la tranche)' },
+  { v: 'verni', t: 'Bois verni, bois peint ou PVC' },
+  { v: 'brut', t: 'Bois brut ou MDF' },
+  { v: 'chene', t: 'Chêne ou châtaignier brut' },
+  { v: 'inconnu', t: 'Je ne sais pas' }
+];
+
+const etats = [
+  { v: 'propre', t: 'Sain, propre, finition intacte' },
+  { v: 'gras', t: 'Gras ou taché de projections' },
+  { v: 'ecaille', t: 'Écaillé, gonflé ou décollé par endroits' },
+  { v: 'ancien', t: 'Logement d’avant 1949 avec une vieille peinture' }
+];
+---
+<noscript>
+  <p class="diag-noscript">Le sélecteur demande JavaScript. En résumé : peinture de rénovation annoncée pour votre support, dégraissage et rinçage à l’eau claire, égrenage léger selon la fiche, deux couches fines, puis durcissement avant de remonter les poignées.</p>
+</noscript>
+
+<section class="diag" data-selm aria-labelledby="selm-titre" hidden>
+  <span class="hero__kicker">Outil gratuit</span>
+  <h2 id="selm-titre">Quelle préparation pour vos meubles de cuisine ?</h2>
+  <p class="diag__intro">Répondez à deux questions pour connaître le type de peinture et la préparation à viser. Cet outil oriente : la fiche technique du produit fait foi.</p>
+
+  <form class="diag__form" novalidate>
+    <fieldset class="diag__question">
+      <legend>1. De quoi sont faites vos façades ?</legend>
+      <div class="diag__options">
+        {supports.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="support" value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>2. Dans quel état sont-elles ?</legend>
+      <div class="diag__options">
+        {etats.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="etat" value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="diag__actions">
+      <button type="submit" class="btn btn--sauge">Voir la préparation adaptée <span class="btn__fleche" aria-hidden="true">→</span></button>
+      <button type="reset" class="btn btn--ghost">Recommencer</button>
+    </div>
+  </form>
+
+  <p class="diag__message" data-selm-message role="status" hidden></p>
+  <div class="diag__resultat" data-selm-resultat tabindex="-1" aria-live="polite" hidden></div>
+</section>
+
+<script>
+  type Lien = { href: string; texte: string };
+  type Fiche = { titre: string; peinture: string; faire: string[]; liens: Lien[] };
+  type Note = { texte: string; liens: Lien[] };
+
+  const racine = document.querySelector<HTMLElement>('[data-selm]');
+  if (racine) {
+    racine.hidden = false;
+    const emplacement = document.querySelector<HTMLElement>('[data-selm-emplacement]');
+    if (emplacement) emplacement.replaceWith(racine);
+
+    const lessivage: Lien = { href: '/peindre-un-mur/lessivage-mur/', texte: 'Lessiver avant de peindre' };
+    const sansTraces: Lien = { href: '/peindre-un-mur/peindre-mur-sans-traces/', texte: 'Peindre sans traces' };
+    const sousCouche: Lien = { href: '/peindre-un-mur/sous-couche-peinture/', texte: 'Choisir une sous-couche' };
+    const humidite: Lien = { href: '/peindre-un-mur/peinture-anti-humidite/', texte: 'Peinture anti-humidité' };
+    const cuisine: Lien = { href: '/peindre-un-mur/peinture-cuisine/', texte: 'Peindre une cuisine' };
+    const peintre: Lien = { href: '/peintre-en-batiment/', texte: 'Trouver un peintre en bâtiment' };
+
+    const fiches: Record<string, Fiche> = {
+      melamine: {
+        titre: 'Façades en mélaminé ou stratifié',
+        peinture: 'Une peinture de rénovation dont la fiche cite le mélaminé et le stratifié, ou une peinture spéciale mélaminé et stratifié.',
+        faire: [
+          'Lessivez avec un nettoyant à base de soude, rincez deux fois à l’eau claire et laissez sécher.',
+          'Ponçage : V33 indique qu’un lessivage suffit sur un support non verni ; Leroy Merlin conseille le grain 180 puis de l’alcool à brûler ; Syntilor demande le grain 120 puis de l’acétone. Suivez la fiche de votre produit.',
+          'Appliquez deux couches fines au rouleau laqueur et laissez durcir avant de remonter les poignées.'
+        ],
+        liens: [lessivage, sansTraces]
+      },
+      verni: {
+        titre: 'Façades en bois verni, bois peint ou PVC',
+        peinture: 'Une peinture de rénovation annoncée pour les bois vernis ou peints. L’ancienne finition brillante doit être dépolie pour que la peinture accroche.',
+        faire: [
+          'Lessivez, rincez à l’eau claire et laissez sécher.',
+          'Égrenez légèrement avec un papier de verre fin (grain 180 à 240 selon V33), puis dépoussiérez.',
+          'Appliquez deux couches fines en respectant le délai de la fiche entre les couches.'
+        ],
+        liens: [lessivage, sansTraces]
+      },
+      brut: {
+        titre: 'Façades en bois brut ou en MDF',
+        peinture: 'Une peinture de rénovation annoncée pour les supports bruts et poreux.',
+        faire: [
+          'Égrenez puis dépoussiérez, comme le demande V33 pour le bois brut et le MDF.',
+          'Vérifiez l’essence : sur du chêne ou du châtaignier, passez par un préparateur bloquant les tanins.',
+          'Appliquez deux couches fines et laissez sécher complètement.'
+        ],
+        liens: [sousCouche, sansTraces]
+      },
+      chene: {
+        titre: 'Façades en chêne ou en châtaignier brut',
+        peinture: 'Un préparateur bois bloquant les tanins, puis une peinture de rénovation. V33 le demande sur ces bois bruts pour éviter que les tanins ne remontent à travers la peinture.',
+        faire: [
+          'Égrenez et dépoussiérez le bois.',
+          'Posez le préparateur et laissez-le sécher le temps indiqué.',
+          'Appliquez deux couches de finition fines.'
+        ],
+        liens: [sousCouche, sansTraces]
+      },
+      inconnu: {
+        titre: 'Support à identifier',
+        peinture: 'Avant d’acheter, regardez la tranche d’une porte : un film plastique collé sur un panneau signale en général du mélaminé ou du stratifié, un fil de bois visible indique du bois.',
+        faire: [
+          'Repérez la mention du support sur la fiche des peintures que vous visez : si votre support n’y figure pas, passez votre chemin.',
+          'Testez votre produit sur une zone cachée, par exemple l’intérieur d’un caisson.',
+          'Dégraissez et rincez avant le moindre test, puis suivez la préparation de la fiche.'
+        ],
+        liens: [cuisine]
+      }
+    };
+
+    const notes: Record<string, Note> = {
+      gras: {
+        texte: 'Support gras : le dégraissage passe avant tout. La graisse empêche la peinture d’accrocher, même avec une bonne préparation par ailleurs.',
+        liens: [lessivage]
+      },
+      ecaille: {
+        texte: 'Réparez avant de peindre : retirez ce qui s’écaille, et cherchez la cause d’un panneau gonflé (fuite sous l’évier, humidité). Une peinture ne rattrape pas un panneau abîmé.',
+        liens: [humidite]
+      },
+      ancien: {
+        texte: 'Avant 1949, les anciennes peintures peuvent contenir du plomb : ne poncez pas à sec, et faites évaluer le risque avant de gratter ou de poncer.',
+        liens: [peintre]
+      }
+    };
+
+    const form = racine.querySelector<HTMLFormElement>('.diag__form')!;
+    const zone = racine.querySelector<HTMLElement>('[data-selm-resultat]')!;
+    const message = racine.querySelector<HTMLElement>('[data-selm-message]')!;
+
+    const el = (balise: string, texte?: string, classe?: string) => {
+      const n = document.createElement(balise);
+      if (texte) n.textContent = texte;
+      if (classe) n.className = classe;
+      return n;
+    };
+
+    const liste = (items: string[]) => {
+      const ul = el('ul');
+      items.forEach((t) => ul.appendChild(el('li', t)));
+      return ul;
+    };
+
+    const afficher = (support: string, etat: string) => {
+      const f = fiches[support];
+      const n = notes[etat];
+      zone.replaceChildren();
+      zone.appendChild(el('h3', f.titre));
+      zone.appendChild(el('h4', 'Quelle peinture ?'));
+      zone.appendChild(el('p', f.peinture));
+      zone.appendChild(el('h4', 'À faire d’abord'));
+      zone.appendChild(liste(f.faire));
+      if (n) {
+        zone.appendChild(el('h4', 'Selon l’état des façades'));
+        zone.appendChild(el('p', n.texte));
+      }
+      const liens: Lien[] = [...f.liens];
+      if (n) n.liens.forEach((l) => { if (!liens.some((x) => x.href === l.href)) liens.push(l); });
+      if (liens.length > 0) {
+        const ul = el('ul', undefined, 'diag__liens');
+        liens.forEach((l) => {
+          const li = el('li');
+          const a = el('a', l.texte);
+          a.setAttribute('href', l.href);
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        zone.appendChild(ul);
+      }
+      zone.appendChild(el('p', 'Cette lecture oriente : la fiche technique du produit choisi fait foi.', 'diag__mention'));
+      zone.hidden = false;
+      zone.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const donnees = new FormData(form);
+      const support = String(donnees.get('support') ?? '');
+      const etat = String(donnees.get('etat') ?? '');
+      if (!support) {
+        message.textContent = 'Choisissez au moins le support de vos façades.';
+        message.hidden = false;
+        zone.hidden = true;
+        return;
+      }
+      message.hidden = true;
+      afficher(support, etat);
+    });
+
+    form.addEventListener('reset', () => {
+      zone.hidden = true;
+      zone.replaceChildren();
+      message.hidden = true;
+    });
+  }
+</script>

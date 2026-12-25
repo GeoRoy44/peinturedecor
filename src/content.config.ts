@@ -12,7 +12,7 @@ const articles = defineCollection({
     parent: z.string().optional(),
     date: z.coerce.date(),
     maj: z.coerce.date().optional(),
-    widget: z.enum(['diagnostic-humidite', 'selecteur-cuisine']).optional(),
+    widget: z.enum(['diagnostic-humidite', 'selecteur-cuisine', 'selecteur-meuble']).optional(),
     draft: z.boolean().default(false)
   })
 });
