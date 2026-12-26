@@ -6,6 +6,7 @@ idPlan: "A007"
 niveau: "soeur"
 parent: "peindre-un-mur"
 date: 2026-11-19
+maj: 2026-12-26
 draft: false
 ---
 
@@ -63,6 +64,7 @@ Attendez le séchage indiqué par le fabricant, puis observez le plafond en lumi
 - Raccord visible mais lisse : si la marque persiste, appliquez une couche uniforme sur tout le plafond. Une retouche au milieu risque de créer une nouvelle démarcation, même avec la peinture du même pot.
 - Bourrelet ou coulure en relief : attendez que la peinture soit assez dure pour ne pas s’arracher. Poncez légèrement au grain fin, dépoussiérez puis repeignez.
 - Auréole qui revient : si le plafond est humide ou si la tache s’étend, traitez d’abord la cause. Sur fond sec, un primaire isolant compatible peut convenir à une tache résiduelle.
+- Bulles ou cloques : la peinture a perdu son adhérence, souvent à cause de l’humidité ou d’un séchage trop court. Notre guide sur la [peinture qui cloque](/peindre-un-mur/peinture-qui-cloque/) détaille la cause et la réparation.
 
 ## Questions fréquentes
 
