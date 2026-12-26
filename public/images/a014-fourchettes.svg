@@ -35,7 +35,7 @@
       <text x="520" y="119">20 à 35 €</text>
       <text x="595" y="153">25 à 45 €</text>
       <text x="595" y="187">30 à 45 €</text>
-      <text x="700" y="206" fill="#1E2424" dy="-4">50 à 65 €</text>
+      <text x="617" y="221" text-anchor="end">50 à 65 €</text>
       <text x="595" y="255">25 à 45 €</text>
       <text x="393" y="289">8 à 18 €</text>
     </g>
