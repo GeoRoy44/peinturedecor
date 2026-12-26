@@ -152,7 +152,7 @@ Hemea publie un devis d’exemple de 14 352 € HT pour les murs, plafonds, port
 
 ## Quel budget prévoir pour 2027 ?
 
-Les trois guides publient des tarifs 2026. Pour un chantier en 2027, ils donnent un point de départ et non un tarif garanti : les prix des matériaux et de la main-d’œuvre peuvent évoluer, et chaque artisan fixe les siens. Utilisez le calculateur plus haut pour poser une fourchette, puis demandez des devis datés, avec leur durée de validité, pour la confirmer. La demande de devis est plus forte au printemps que l’été : Google Ads signale 8 100 recherches « prix peintre au m2 » en mars 2026 contre 3 600 en novembre. Cette page sera mise à jour quand les guides publieront leurs tarifs 2027.
+Les trois guides publient des tarifs 2026. Pour un chantier en 2027, ils donnent un point de départ et non un tarif garanti : les prix des matériaux et de la main-d’œuvre peuvent évoluer, et chaque artisan fixe les siens. Utilisez le calculateur plus haut pour poser une fourchette, puis demandez des devis datés, avec leur durée de validité, pour la confirmer. Les recherches de prix sont plus nombreuses au printemps qu’à l’automne : Google Ads signale 8 100 recherches « prix peintre au m2 » en mars 2026 contre 3 600 en novembre. Cette page sera mise à jour quand les guides publieront leurs tarifs 2027.
 
 ## Peindre soi-même ou payer un peintre ?
 
@@ -225,7 +225,7 @@ Travaux.com cite 25 à 50 € TTC de l’heure avec fourniture et 25 à 40 € H
 
 ## Méthode, sources et mise à jour
 
-Tarifs relevés le 26 décembre 2026 sur trois guides publiés en 2026, lus en entier, et recoupés entre eux. Les chiffres du calculateur reprennent ces fourchettes sans les moyenner ni les corriger. Les volumes de recherche viennent de Google Ads via Keywords Everywhere, la difficulté du mot-clé de DataForSEO.
+Tarifs relevés le 26 décembre 2026 sur trois guides publiés en 2026 et recoupés entre eux. Les chiffres du calculateur reprennent ces fourchettes sans les moyenner ni les corriger. Les volumes de recherche viennent de Google Ads via Keywords Everywhere, la difficulté du mot-clé de DataForSEO.
 
 - Travaux.com, [Prix de la pose de peinture au m² en 2026](https://www.travaux.com/peinture/guide-des-prix/prix-pose-peinture). Guide de tarifs.
 - La Maison Saint-Gobain, [Prix peinture au m² : quel budget prévoir en 2026 ?](https://www.lamaisonsaintgobain.fr/guides-travaux/amenagement-interieur/prix-peinture-au-m2). Guide de tarifs.
