@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="t a">
+  <title id="t">Réparer une peinture qui cloque en cinq étapes</title>
+  <desc id="a">Cinq étapes : traiter la cause, gratter jusqu'au bord sain, poncer les arêtes et reboucher, appliquer un primaire, poser deux couches fines.</desc>
+  <rect width="800" height="300" fill="#F5F1EA"/>
+  <text x="400" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#2B2622">Réparer une peinture qui cloque</text>
+  <g font-family="Arial, sans-serif" fill="#2B2622">
+    <rect x="16" y="70" width="148" height="190" rx="12" fill="#E8E0D3"/>
+    <circle cx="90" cy="100" r="18" fill="#C0603F"/>
+    <text x="90" y="107" text-anchor="middle" font-size="18" font-weight="700" fill="#F5F1EA">1</text>
+    <text x="90" y="146" text-anchor="middle" font-size="15" font-weight="700">Traiter la cause</text>
+    <text x="90" y="172" text-anchor="middle" font-size="13">Fuite, humidité,</text>
+    <text x="90" y="190" text-anchor="middle" font-size="13">ventilation</text>
+    <rect x="172" y="70" width="148" height="190" rx="12" fill="#E8E0D3"/>
+    <circle cx="246" cy="100" r="18" fill="#C0603F"/>
+    <text x="246" y="107" text-anchor="middle" font-size="18" font-weight="700" fill="#F5F1EA">2</text>
+    <text x="246" y="146" text-anchor="middle" font-size="15" font-weight="700">Gratter</text>
+    <text x="246" y="172" text-anchor="middle" font-size="13">Jusqu'au bord</text>
+    <text x="246" y="190" text-anchor="middle" font-size="13">ferme et sain</text>
+    <rect x="328" y="70" width="148" height="190" rx="12" fill="#E8E0D3"/>
+    <circle cx="402" cy="100" r="18" fill="#C0603F"/>
+    <text x="402" y="107" text-anchor="middle" font-size="18" font-weight="700" fill="#F5F1EA">3</text>
+    <text x="402" y="146" text-anchor="middle" font-size="15" font-weight="700">Poncer, reboucher</text>
+    <text x="402" y="172" text-anchor="middle" font-size="13">Arêtes lissées,</text>
+    <text x="402" y="190" text-anchor="middle" font-size="13">enduit si besoin</text>
+    <rect x="484" y="70" width="148" height="190" rx="12" fill="#E8E0D3"/>
+    <circle cx="558" cy="100" r="18" fill="#5C6B5A"/>
+    <text x="558" y="107" text-anchor="middle" font-size="18" font-weight="700" fill="#F5F1EA">4</text>
+    <text x="558" y="146" text-anchor="middle" font-size="15" font-weight="700">Primaire</text>
+    <text x="558" y="172" text-anchor="middle" font-size="13">Après dépoussiérage,</text>
+    <text x="558" y="190" text-anchor="middle" font-size="13">sous-couche adaptée</text>
+    <rect x="640" y="70" width="148" height="190" rx="12" fill="#E8E0D3"/>
+    <circle cx="714" cy="100" r="18" fill="#5C6B5A"/>
+    <text x="714" y="107" text-anchor="middle" font-size="18" font-weight="700" fill="#F5F1EA">5</text>
+    <text x="714" y="146" text-anchor="middle" font-size="15" font-weight="700">Deux couches</text>
+    <text x="714" y="172" text-anchor="middle" font-size="13">Fines, avec le</text>
+    <text x="714" y="190" text-anchor="middle" font-size="13">séchage de la fiche</text>
+  </g>
+  <text x="400" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2B2622">Schéma PeintureDécor.fr, CC0 1.0.</text>
+</svg>

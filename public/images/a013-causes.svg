@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="t a">
+  <title id="t">Où cloque la peinture : la cause la plus probable</title>
+  <desc id="a">Quatre cas : bas du mur, plafond ou salle de bain, deuxième couche, façade ou volets en bois, avec la cause probable et l'action à mener.</desc>
+  <rect width="800" height="330" fill="#F5F1EA"/>
+  <text x="400" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#2B2622">Où cloque la peinture ?</text>
+  <g font-family="Arial, sans-serif" fill="#2B2622">
+    <rect x="20" y="64" width="178" height="240" rx="12" fill="#E8E0D3"/>
+    <rect x="20" y="64" width="178" height="46" rx="12" fill="#C0603F"/>
+    <text x="109" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#F5F1EA">Bas du mur</text>
+    <text x="109" y="138" text-anchor="middle" font-size="13" font-weight="700">Piste probable</text>
+    <text x="109" y="160" text-anchor="middle" font-size="14">Humidité du mur</text>
+    <text x="109" y="180" text-anchor="middle" font-size="14">(remontées, fuite)</text>
+    <text x="109" y="214" text-anchor="middle" font-size="13" font-weight="700">À faire</text>
+    <text x="109" y="236" text-anchor="middle" font-size="14">Traiter la cause,</text>
+    <text x="109" y="256" text-anchor="middle" font-size="14">laisser sécher</text>
+    <rect x="214" y="64" width="178" height="240" rx="12" fill="#E8E0D3"/>
+    <rect x="214" y="64" width="178" height="46" rx="12" fill="#5C6B5A"/>
+    <text x="303" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#F5F1EA">Plafond, salle de bain</text>
+    <text x="303" y="138" text-anchor="middle" font-size="13" font-weight="700">Piste probable</text>
+    <text x="303" y="160" text-anchor="middle" font-size="14">Condensation et</text>
+    <text x="303" y="180" text-anchor="middle" font-size="14">ventilation faible</text>
+    <text x="303" y="214" text-anchor="middle" font-size="13" font-weight="700">À faire</text>
+    <text x="303" y="236" text-anchor="middle" font-size="14">Ventiler, puis</text>
+    <text x="303" y="256" text-anchor="middle" font-size="14">réparer le support</text>
+    <rect x="408" y="64" width="178" height="240" rx="12" fill="#E8E0D3"/>
+    <rect x="408" y="64" width="178" height="46" rx="12" fill="#A89F91"/>
+    <text x="497" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#2B2622">Après la 2e couche</text>
+    <text x="497" y="138" text-anchor="middle" font-size="13" font-weight="700">Piste probable</text>
+    <text x="497" y="160" text-anchor="middle" font-size="14">Séchage trop court,</text>
+    <text x="497" y="180" text-anchor="middle" font-size="14">produits incompatibles</text>
+    <text x="497" y="214" text-anchor="middle" font-size="13" font-weight="700">À faire</text>
+    <text x="497" y="236" text-anchor="middle" font-size="14">Gratter, sous-couche,</text>
+    <text x="497" y="256" text-anchor="middle" font-size="14">couches fines</text>
+    <rect x="602" y="64" width="178" height="240" rx="12" fill="#E8E0D3"/>
+    <rect x="602" y="64" width="178" height="46" rx="12" fill="#2B2622"/>
+    <text x="691" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#F5F1EA">Façade, volets, bois</text>
+    <text x="691" y="138" text-anchor="middle" font-size="13" font-weight="700">Piste probable</text>
+    <text x="691" y="160" text-anchor="middle" font-size="14">Soleil, chaleur,</text>
+    <text x="691" y="180" text-anchor="middle" font-size="14">bois humide</text>
+    <text x="691" y="214" text-anchor="middle" font-size="13" font-weight="700">À faire</text>
+    <text x="691" y="236" text-anchor="middle" font-size="14">Peindre à l'ombre,</text>
+    <text x="691" y="256" text-anchor="middle" font-size="14">sur support sec</text>
+  </g>
+  <text x="400" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2B2622">Schéma PeintureDécor.fr, CC0 1.0. Repères à confirmer sur place.</text>
+</svg>
