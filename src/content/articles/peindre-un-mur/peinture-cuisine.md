@@ -6,6 +6,7 @@ idPlan: "A010"
 niveau: "soeur"
 parent: "peindre-un-mur"
 date: 2026-12-20
+maj: 2026-12-26
 widget: "selecteur-cuisine"
 draft: false
 ---
@@ -73,7 +74,7 @@ Le plafond reçoit la vapeur et les fumées en premier. Tollens conseille un mat
 
 C’est l’étape qu’on est tenté de bâcler, et c’est pourtant celle qui décide de la durée de vie du résultat. Dans une cuisine, tout finit par graisser au fil des cuissons, et la graisse empêche la peinture de bien accrocher.
 
-1. **Vérifier le support.** Taches brunes, cloques ou moisissures près de l’évier ? Cherchez d’abord la cause avec notre guide de la [peinture anti-humidité](/peindre-un-mur/peinture-anti-humidite/) : peindre dessus ne règle rien.
+1. **Vérifier le support.** Taches brunes, cloques ou moisissures près de l’évier ? Cherchez d’abord la cause avec notre guide de la [peinture anti-humidité](/peindre-un-mur/peinture-anti-humidite/) : peindre dessus ne règle rien. Si la peinture a déjà cloqué, notre guide sur la [peinture qui cloque](/peindre-un-mur/peinture-qui-cloque/) détaille la réparation.
 2. **Dégraisser et lessiver.** Lavez murs et plafond avec un détergent doux, de bas en haut, puis rincez et laissez sécher. Le détail est dans notre guide du [lessivage des murs](/peindre-un-mur/lessivage-mur/). Le DTU juge le lessivage facultatif selon l’encrassement du mur, mais le recommande vivement pour retirer les traces de graisse et favoriser l’adhérence.
 3. **Reboucher, poncer légèrement.** Trous, fissures et cloques se reprennent avant la peinture (voir [préparer un mur avant de peindre](/peindre-un-mur/preparer-mur-avant-peinture/) et l’[enduit de lissage](/peindre-un-mur/enduit-de-lissage/)). Dépoussiérez ensuite. Dans un logement d’avant 1949, ne poncez pas : voir l’encadré ci-dessous.
 4. **Poser une sous-couche.** Elle bloque les fonds et améliore l’accroche, surtout sur un enduit neuf, un support contrasté ou du carrelage. Notre page sur la [sous-couche](/peindre-un-mur/sous-couche-peinture/) explique le choix.
@@ -119,7 +120,7 @@ Les façades se repeignent avec une peinture ou une laque dédiée aux meubles, 
 5. Appliquez deux couches fines en respectant le temps de séchage indiqué (autour de 6 heures entre deux couches pour beaucoup de produits).
 6. Laissez durcir plusieurs jours avant de remonter les poignées et de solliciter les façades : un fabricant évoque 72 heures pour un mélaminé.
 
-Un meuble mélaminé ou stratifié est un support lisse comme le carrelage : le dégraissage et le ponçage léger valent autant que la peinture.
+Un meuble mélaminé ou stratifié est un support lisse comme le carrelage : le dégraissage et le ponçage léger valent autant que la peinture. Notre guide complet pour [peindre des meubles de cuisine](/peindre-un-mur/peinture-meuble-cuisine/) compare les préparations selon V33, Syntilor et Leroy Merlin, et propose un sélecteur selon le support (bois, mélaminé, stratifié).
 
 ## Quelle couleur de peinture pour une cuisine ?
 
