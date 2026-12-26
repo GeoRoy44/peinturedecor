@@ -6,7 +6,7 @@ idPlan: "A002"
 niveau: "fille"
 parent: "peindre-un-mur"
 date: 2026-10-28
-maj: 2026-12-20
+maj: 2026-12-26
 draft: false
 ---
 
@@ -87,7 +87,7 @@ Un mur de chambre légèrement poussiéreux ne demande pas le même traitement q
 
 ### Dégraisser un mur de cuisine
 
-La cuisine concentre les graisses de cuisson, surtout autour de la plaque et de la hotte. Le lessivage s'y fait en deux passages, avec une solution un peu plus dosée dans la limite indiquée par le fabricant, puis un rinçage soigné. **Les cristaux de soude montrent ici tout leur intérêt**, à condition de porter gants et lunettes. Pour la finition, notre guide aide à [choisir une peinture selon la pièce et l'exposition du mur](/peindre-un-mur/peindre-mur-interieur/). Pour tout le chantier de la pièce (peinture lessivable, plafond, crédence, meubles), voir notre guide pour [peindre une cuisine](/peindre-un-mur/peinture-cuisine/).
+La cuisine concentre les graisses de cuisson, surtout autour de la plaque et de la hotte. Le lessivage s'y fait en deux passages, avec une solution un peu plus dosée dans la limite indiquée par le fabricant, puis un rinçage soigné. **Les cristaux de soude montrent ici tout leur intérêt**, à condition de porter gants et lunettes. Pour la finition, notre guide aide à [choisir une peinture selon la pièce et l'exposition du mur](/peindre-un-mur/peindre-mur-interieur/). Pour tout le chantier de la pièce (peinture lessivable, plafond, crédence, meubles), voir notre guide pour [peindre une cuisine](/peindre-un-mur/peinture-cuisine/). Pour les façades de meubles, voir notre guide pour [peindre des meubles de cuisine](/peindre-un-mur/peinture-meuble-cuisine/), qui détaille le dégraissage à la soude et le rinçage selon le support.
 
 ### Un mur noirci par la fumée ou jauni par le tabac
 
@@ -115,7 +115,7 @@ Peindre trop tôt revient à enfermer de l'humidité sous la nouvelle couche. R�
 
 ## Ce que le lessivage ne règle pas
 
-Soyons clairs, le lessivage ne fait pas de miracle. Une fissure, une auréole d'humidité qui revient ou une peinture qui s'écaille demandent un vrai diagnostic. **Si la tache réapparaît après séchage, mieux vaut en chercher la cause avant de repeindre**, sans quoi elle risque de traverser la nouvelle couche en quelques semaines.
+Soyons clairs, le lessivage ne fait pas de miracle. Une fissure, une auréole d'humidité qui revient ou une peinture qui s'écaille demandent un vrai diagnostic. **Si la tache réapparaît après séchage, mieux vaut en chercher la cause avant de repeindre**, sans quoi elle risque de traverser la nouvelle couche en quelques semaines. Si la peinture a déjà fait des bulles, notre guide sur la [peinture qui cloque](/peindre-un-mur/peinture-qui-cloque/) explique comment la réparer.
 
 Les petites réparations prennent ensuite le relais : rebouchez les défauts localisés avec un produit adapté et identifiez la cause d'une fissure qui s'ouvre ou réapparaît avant de la réparer. Un [enduit de lissage](/peindre-un-mur/enduit-de-lissage/) sert à corriger les irrégularités superficielles étendues.
 
