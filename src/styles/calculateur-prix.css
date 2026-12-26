@@ -1,0 +1,6 @@
+.diag__champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; }
+.diag__champ { display: flex; flex-direction: column; gap: .35rem; font-size: .98rem; }
+.diag__champ input { min-height: 48px; padding: .6rem .9rem; border: 0; border-radius: var(--radius); background: var(--chaux); box-shadow: inset 0 0 0 2px var(--sable); font: inherit; color: inherit; }
+.diag__champ input:hover { box-shadow: inset 0 0 0 2px var(--beton); }
+.diag__champ input:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 3px; }
+.diag__chiffre { margin: 0 0 .6rem; font-family: var(--font-titre); font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 700; color: var(--sauge-fonce); }

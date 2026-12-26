@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import DiagnosticHumidite from '../../components/DiagnosticHumidite.astro';
 import SelecteurCuisine from '../../components/SelecteurCuisine.astro';
 import SelecteurMeuble from '../../components/SelecteurMeuble.astro';
+import CalculateurPrix from '../../components/CalculateurPrix.astro';
 import '../../styles/article.css';
 import { render } from 'astro:content';
 import { categories } from '../../data/categories';
@@ -23,6 +24,7 @@ const cat = categories.find((c) => c.slug === splitId(entry).categorie)!;
 const { Content } = await render(entry);
 const soeurs = (await getArticles(cat.slug)).filter((a) => a.id !== entry.id).slice(0, 4);
 const site = Astro.site!.toString().replace(/\/$/, '');
+const urlComplete = `${site}${urlArticle(entry)}`;
 const dateFr = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 const fil = {
   '@context': 'https://schema.org',
@@ -30,12 +32,38 @@ const fil = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site}/` },
     { '@type': 'ListItem', position: 2, name: cat.titre, item: `${site}/${cat.slug}/` },
-    { '@type': 'ListItem', position: 3, name: entry.data.title, item: `${site}${urlArticle(entry)}` }
+    { '@type': 'ListItem', position: 3, name: entry.data.title, item: urlComplete }
   ]
 };
+const editeur = { '@type': 'Organization', name: 'PeintureDécor.fr', url: `${site}/` };
+const schemaArticle = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  inLanguage: 'fr-FR',
+  datePublished: entry.data.date.toISOString(),
+  dateModified: (entry.data.maj ?? entry.data.date).toISOString(),
+  mainEntityOfPage: urlComplete,
+  author: editeur,
+  publisher: editeur
+};
+const schemaFaq = entry.data.faq && entry.data.faq.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: entry.data.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.r }
+      }))
+    }
+  : null;
 ---
 <Base title={`${entry.data.title} – PeintureDécor.fr`} description={entry.data.description}>
   <script type="application/ld+json" set:html={JSON.stringify(fil)} />
+  <script type="application/ld+json" set:html={JSON.stringify(schemaArticle)} />
+  {schemaFaq && <script type="application/ld+json" set:html={JSON.stringify(schemaFaq)} />}
   <article class="section">
     <div class="container article">
       <nav class="fil" aria-label="Fil d'Ariane">
@@ -52,6 +80,7 @@ const fil = {
       {entry.data.widget === 'diagnostic-humidite' && <DiagnosticHumidite />}
       {entry.data.widget === 'selecteur-cuisine' && <SelecteurCuisine />}
       {entry.data.widget === 'selecteur-meuble' && <SelecteurMeuble />}
+      {entry.data.widget === 'calculateur-prix' && <CalculateurPrix />}
       <div class="prose">
         <Content />
       </div>

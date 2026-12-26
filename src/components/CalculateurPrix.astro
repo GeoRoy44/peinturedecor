@@ -1,0 +1,223 @@
+---
+import '../styles/diagnostic-humidite.css';
+import '../styles/calculateur-prix.css';
+
+const etats = [
+  { v: 'bon', t: 'Bon état : peinture saine ou plaque de plâtre' },
+  { v: 'usure', t: 'Usure normale : traces, petits trous' },
+  { v: 'mauvais', t: 'Mauvais état : fissures, reprises, écaillage' }
+];
+
+const teintes = [
+  { v: 'blanc', t: 'Blanc' },
+  { v: 'couleur', t: 'Couleur' }
+];
+
+const fournitures = [
+  { v: 'avec', t: 'Le peintre fournit la peinture' },
+  { v: 'sans', t: 'J’achète la peinture moi-même' }
+];
+---
+<noscript>
+  <p class="diag-noscript">Le calculateur demande JavaScript. En résumé : comptez 20 à 35 € TTC le m² pour un mur en bon état et 30 à 45 € pour un plafond, peinture comprise ; sans la peinture, 8 à 18 € HT le m² de main-d’œuvre.</p>
+</noscript>
+
+<section class="diag" data-calc aria-labelledby="calc-titre" hidden>
+  <span class="hero__kicker">Outil gratuit</span>
+  <h2 id="calc-titre">Estimez le budget peinture d’une pièce</h2>
+  <p class="diag__intro">Indiquez les dimensions de la pièce et l’état des murs pour obtenir une fourchette. Elle reprend les guides de tarifs de 2026 : un devis reste la seule réponse pour votre logement.</p>
+
+  <form class="diag__form" novalidate>
+    <fieldset class="diag__question">
+      <legend>1. Quelles sont les dimensions de la pièce ?</legend>
+      <div class="diag__champs">
+        <label class="diag__champ">Longueur (m)<input type="number" name="longueur" inputmode="decimal" min="1" max="50" step="0.1" placeholder="4" /></label>
+        <label class="diag__champ">Largeur (m)<input type="number" name="largeur" inputmode="decimal" min="1" max="50" step="0.1" placeholder="3" /></label>
+        <label class="diag__champ">Hauteur sous plafond (m)<input type="number" name="hauteur" inputmode="decimal" min="1.8" max="6" step="0.05" value="2.5" /></label>
+        <label class="diag__champ">Nombre de portes<input type="number" name="portes" inputmode="numeric" min="0" max="10" step="1" value="1" /></label>
+        <label class="diag__champ">Nombre de fenêtres<input type="number" name="fenetres" inputmode="numeric" min="0" max="10" step="1" value="1" /></label>
+      </div>
+    </fieldset>
+
+    <label class="diag__alerte-option">
+      <input type="checkbox" name="plafond" value="oui" checked />
+      <span>Peindre aussi le plafond</span>
+    </label>
+
+    <fieldset class="diag__question">
+      <legend>2. Dans quel état sont les murs ?</legend>
+      <div class="diag__options">
+        {etats.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="etat" value={o.v} checked={o.v === 'bon'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>3. Quelle teinte pour les murs ?</legend>
+      <div class="diag__options">
+        {teintes.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="teinte" value={o.v} checked={o.v === 'blanc'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>4. Qui achète la peinture ?</legend>
+      <div class="diag__options">
+        {fournitures.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="fourniture" value={o.v} checked={o.v === 'avec'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="diag__actions">
+      <button type="submit" class="btn btn--sauge">Estimer mon budget <span class="btn__fleche" aria-hidden="true">→</span></button>
+      <button type="reset" class="btn btn--ghost">Recommencer</button>
+    </div>
+  </form>
+
+  <p class="diag__message" data-calc-message role="status" hidden></p>
+  <div class="diag__resultat" data-calc-resultat tabindex="-1" aria-live="polite" hidden></div>
+</section>
+
+<script>
+  type Plage = [number, number];
+
+  const racine = document.querySelector<HTMLElement>('[data-calc]');
+  if (racine) {
+    racine.hidden = false;
+    const emplacement = document.querySelector<HTMLElement>('[data-calc-emplacement]');
+    if (emplacement) emplacement.replaceWith(racine);
+
+    const MURS: Record<string, Plage> = {
+      bon_blanc: [20, 35],
+      bon_couleur: [25, 45],
+      usure: [25, 55],
+      mauvais: [35, 65]
+    };
+    const PLAFOND: Record<string, Plage> = {
+      bon: [30, 45],
+      usure: [30, 45],
+      mauvais: [50, 70]
+    };
+    const MAIN_OEUVRE: Plage = [8, 18];
+    const TVA = 1.1;
+    const PORTE = 1.5;
+    const FENETRE = 1;
+
+    const form = racine.querySelector<HTMLFormElement>('.diag__form')!;
+    const zone = racine.querySelector<HTMLElement>('[data-calc-resultat]')!;
+    const message = racine.querySelector<HTMLElement>('[data-calc-message]')!;
+
+    const el = (balise: string, texte?: string, classe?: string) => {
+      const n = document.createElement(balise);
+      if (texte) n.textContent = texte;
+      if (classe) n.className = classe;
+      return n;
+    };
+
+    const nombre = (v: FormDataEntryValue | null) => Number(String(v ?? '').replace(',', '.'));
+    const surface = (n: number) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(n);
+    const euros = (n: number) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(Math.round(n / 10) * 10) + ' €';
+
+    const liste = (items: string[]) => {
+      const ul = el('ul');
+      items.forEach((t) => ul.appendChild(el('li', t)));
+      return ul;
+    };
+
+    const lien = (href: string, texte: string) => {
+      const li = el('li');
+      const a = el('a', texte);
+      a.setAttribute('href', href);
+      li.appendChild(a);
+      return li;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const longueur = nombre(d.get('longueur'));
+      const largeur = nombre(d.get('largeur'));
+      const hauteur = nombre(d.get('hauteur'));
+      const portes = Math.max(0, Math.floor(nombre(d.get('portes'))) || 0);
+      const fenetres = Math.max(0, Math.floor(nombre(d.get('fenetres'))) || 0);
+      const plafondOui = d.get('plafond') === 'oui';
+      const etat = String(d.get('etat') ?? 'bon');
+      const teinte = String(d.get('teinte') ?? 'blanc');
+      const fourniture = String(d.get('fourniture') ?? 'avec');
+
+      if (!(longueur > 0) || !(largeur > 0) || !(hauteur > 0)) {
+        message.textContent = 'Indiquez la longueur, la largeur et la hauteur de la pièce.';
+        message.hidden = false;
+        zone.hidden = true;
+        return;
+      }
+      message.hidden = true;
+
+      const murs = Math.max(0, 2 * (longueur + largeur) * hauteur - portes * PORTE - fenetres * FENETRE);
+      const plafond = plafondOui ? longueur * largeur : 0;
+      const total = murs + plafond;
+
+      const cleMurs = etat === 'bon' ? `bon_${teinte}` : etat;
+      const pm = MURS[cleMurs] ?? MURS.bon_blanc;
+      const pp = PLAFOND[etat] ?? PLAFOND.bon;
+
+      zone.replaceChildren();
+      zone.appendChild(el('h3', 'Budget indicatif'));
+
+      if (fourniture === 'avec') {
+        const mini = murs * pm[0] + plafond * pp[0];
+        const maxi = murs * pm[1] + plafond * pp[1];
+        zone.appendChild(el('p', `${euros(mini)} à ${euros(maxi)} TTC`, 'diag__chiffre'));
+        zone.appendChild(el('p', 'Peinture et main-d’œuvre comprises.'));
+        zone.appendChild(el('h4', 'Hypothèses retenues'));
+        zone.appendChild(liste([
+          `Murs : ${surface(murs)} m² (périmètre × hauteur, moins ${surface(PORTE)} m² par porte et ${surface(FENETRE)} m² par fenêtre), à ${pm[0]} à ${pm[1]} € TTC le m².`,
+          plafond > 0 ? `Plafond : ${surface(plafond)} m², à ${pp[0]} à ${pp[1]} € TTC le m².` : 'Plafond non compté.'
+        ]));
+      } else {
+        const mini = total * MAIN_OEUVRE[0];
+        const maxi = total * MAIN_OEUVRE[1];
+        zone.appendChild(el('p', `${euros(mini)} à ${euros(maxi)} HT`, 'diag__chiffre'));
+        zone.appendChild(el('p', `Soit environ ${euros(mini * TVA)} à ${euros(maxi * TVA)} TTC avec 10 % de TVA, hors peinture que vous achetez.`));
+        zone.appendChild(el('h4', 'Hypothèses retenues'));
+        zone.appendChild(liste([
+          `Surface à peindre : ${surface(total)} m² (murs ${surface(murs)} m²${plafond > 0 ? `, plafond ${surface(plafond)} m²` : ''}).`,
+          `Main-d’œuvre seule : ${MAIN_OEUVRE[0]} à ${MAIN_OEUVRE[1]} € HT le m² pour deux couches sur un support déjà préparé.`
+        ]));
+      }
+
+      if (etat !== 'bon') {
+        zone.appendChild(el('p', 'La préparation d’un mur abîmé (rebouchage, enduit, ponçage) pèse sur le devis : cette fourchette est large pour cette raison.'));
+      }
+
+      zone.appendChild(el('h4', 'Pour aller plus loin'));
+      const ul = el('ul', undefined, 'diag__liens');
+      ul.appendChild(lien('/peindre-un-mur/preparer-mur-avant-peinture/', 'Préparer un mur avant de peindre'));
+      ul.appendChild(lien('/peindre-un-mur/peindre-un-plafond/', 'Peindre un plafond sans traces'));
+      ul.appendChild(lien('/peintre-en-batiment/', 'Trouver un peintre en bâtiment'));
+      zone.appendChild(ul);
+
+      zone.appendChild(el('p', 'Estimation fondée sur les guides de tarifs Travaux.com, Saint-Gobain et Hemea (2026) : seul un devis fait foi.', 'diag__mention'));
+      zone.hidden = false;
+      zone.focus();
+    });
+
+    form.addEventListener('reset', () => {
+      zone.hidden = true;
+      zone.replaceChildren();
+      message.hidden = true;
+    });
+  }
+</script>

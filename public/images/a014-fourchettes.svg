@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" role="img" aria-labelledby="t a">
+  <title id="t">Fourchettes de prix de peinture au m² selon trois guides de tarifs</title>
+  <desc id="a">Mur en blanc : 20 à 35 euros TTC chez Travaux.com et Saint-Gobain. Mur en couleur : 25 à 45 euros chez Saint-Gobain. Plafond : 30 à 45 euros chez Travaux.com, 50 à 65 euros en blanc chez Saint-Gobain, 25 à 45 euros HT chez Hemea. Main-d'oeuvre seule : 8 à 18 euros HT chez Travaux.com.</desc>
+  <rect width="800" height="390" fill="#F1F3F3"/>
+  <g font-family="Arial, sans-serif" fill="#1E2424">
+    <text x="400" y="36" text-anchor="middle" font-size="21" font-weight="700">Prix de la peinture au m² : ce que disent les guides</text>
+    <g stroke="#1E2424" stroke-opacity=".15">
+      <line x1="250" y1="60" x2="250" y2="312"/>
+      <line x1="325" y1="60" x2="325" y2="312"/>
+      <line x1="400" y1="60" x2="400" y2="312"/>
+      <line x1="475" y1="60" x2="475" y2="312"/>
+      <line x1="550" y1="60" x2="550" y2="312"/>
+      <line x1="625" y1="60" x2="625" y2="312"/>
+      <line x1="700" y1="60" x2="700" y2="312"/>
+      <line x1="775" y1="60" x2="775" y2="312"/>
+    </g>
+    <g font-size="13">
+      <text x="20" y="85">Mur · Travaux.com (TTC)</text>
+      <text x="20" y="119">Mur blanc · Saint-Gobain (TTC)</text>
+      <text x="20" y="153">Mur couleur · Saint-Gobain (TTC)</text>
+      <text x="20" y="187">Plafond · Travaux.com (TTC)</text>
+      <text x="20" y="221">Plafond blanc · Saint-Gobain (TTC)</text>
+      <text x="20" y="255">Plafond · Hemea (HT)</text>
+      <text x="20" y="289">Main-d'œuvre seule · Travaux.com (HT)</text>
+    </g>
+    <rect x="400" y="70" width="112.5" height="20" rx="4" fill="#0C4023"/>
+    <rect x="400" y="104" width="112.5" height="20" rx="4" fill="#0C4023"/>
+    <rect x="437.5" y="138" width="150" height="20" rx="4" fill="#0C4023"/>
+    <rect x="475" y="172" width="112.5" height="20" rx="4" fill="#0C4023"/>
+    <rect x="625" y="206" width="112.5" height="20" rx="4" fill="#0C4023"/>
+    <rect x="437.5" y="240" width="150" height="20" rx="4" fill="#EB5E55"/>
+    <rect x="310" y="274" width="75" height="20" rx="4" fill="#EB5E55"/>
+    <g font-size="13" font-weight="700">
+      <text x="520" y="85">20 à 35 €</text>
+      <text x="520" y="119">20 à 35 €</text>
+      <text x="595" y="153">25 à 45 €</text>
+      <text x="595" y="187">30 à 45 €</text>
+      <text x="700" y="206" fill="#1E2424" dy="-4">50 à 65 €</text>
+      <text x="595" y="255">25 à 45 €</text>
+      <text x="393" y="289">8 à 18 €</text>
+    </g>
+    <g font-size="12" text-anchor="middle">
+      <text x="250" y="330">0</text>
+      <text x="325" y="330">10</text>
+      <text x="400" y="330">20</text>
+      <text x="475" y="330">30</text>
+      <text x="550" y="330">40</text>
+      <text x="625" y="330">50</text>
+      <text x="700" y="330">60</text>
+      <text x="775" y="330">70</text>
+    </g>
+    <text x="20" y="330" font-size="12">€ par m²</text>
+    <rect x="250" y="348" width="14" height="14" rx="3" fill="#0C4023"/>
+    <text x="272" y="360" font-size="12">TTC, fourniture et pose</text>
+    <rect x="450" y="348" width="14" height="14" rx="3" fill="#EB5E55"/>
+    <text x="472" y="360" font-size="12">HT (Hemea : tous postes ; Travaux.com : main-d'œuvre seule)</text>
+    <text x="400" y="382" text-anchor="middle" font-size="11">Schéma PeintureDécor.fr, CC0 1.0. Données : Travaux.com, Saint-Gobain, Hemea (2026).</text>
+  </g>
+</svg>
