@@ -6,7 +6,7 @@ idPlan: "A008"
 niveau: "soeur"
 parent: "peindre-un-mur"
 date: 2026-12-18
-maj: 2026-12-20
+maj: 2026-12-26
 draft: false
 ---
 
@@ -84,7 +84,7 @@ Si la pièce n’a aucune ventilation ou si elle ne marche manifestement pas, l�
 
 ### Et s’il y a déjà des moisissures ?
 
-Ne les recouvrez pas. Une peinture, même très bien nommée, ne tuera pas ce qui est dessous. Le ministère de la Santé recommande de se protéger avant de nettoyer (gants, de préférence un masque FFP2 et des lunettes) et déconseille aux personnes sensibles de le faire elles-mêmes. Nettoyez avec une lingette microfibre humidifiée d’un détergent ménager à base de savon, en allant de la zone la plus propre vers la plus sale, puis rincez à l’eau claire, séchez et aérez pendant le nettoyage et le séchage. Une fois la cause réglée et le mur nettoyé, laissez-le sécher complètement : peindre sur un support humide, c’est le meilleur moyen d’obtenir des cloques. Pour les gestes de remise en état, notre guide pour [préparer un mur avant peinture](/peindre-un-mur/preparer-mur-avant-peinture/) détaille ce qu’il faut faire selon l’état du support. Si le mur est déjà peint, celui pour [repeindre un mur déjà peint](/peindre-un-mur/repeindre-mur-deja-peint/) vous aide à décider si l’ancienne couche peut rester. Si l’humidité persiste ou si le mur reste froid, notre guide sur la [peinture anti-humidité](/peindre-un-mur/peinture-anti-humidite/) aide à distinguer condensation, infiltration et remontées capillaires.
+Ne les recouvrez pas. Une peinture, même très bien nommée, ne tuera pas ce qui est dessous. Le ministère de la Santé recommande de se protéger avant de nettoyer (gants, de préférence un masque FFP2 et des lunettes) et déconseille aux personnes sensibles de le faire elles-mêmes. Nettoyez avec une lingette microfibre humidifiée d’un détergent ménager à base de savon, en allant de la zone la plus propre vers la plus sale, puis rincez à l’eau claire, séchez et aérez pendant le nettoyage et le séchage. Une fois la cause réglée et le mur nettoyé, laissez-le sécher complètement : peindre sur un support humide, c’est le meilleur moyen d’obtenir des cloques. Pour les gestes de remise en état, notre guide pour [préparer un mur avant peinture](/peindre-un-mur/preparer-mur-avant-peinture/) détaille ce qu’il faut faire selon l’état du support. Si le mur est déjà peint, celui pour [repeindre un mur déjà peint](/peindre-un-mur/repeindre-mur-deja-peint/) vous aide à décider si l’ancienne couche peut rester. Si la peinture cloque déjà, notre guide sur la [peinture qui cloque](/peindre-un-mur/peinture-qui-cloque/) détaille la réparation, étape par étape. Si l’humidité persiste ou si le mur reste froid, notre guide sur la [peinture anti-humidité](/peindre-un-mur/peinture-anti-humidite/) aide à distinguer condensation, infiltration et remontées capillaires.
 
 > En bref : une peinture ne règle ni une fuite ni une ventilation défaillante. Cherchez la cause, réparez, ventilez, laissez sécher, puis seulement peignez.
 
@@ -133,7 +133,7 @@ Le conseil qui évite les regrets : testez avant de décider. Appliquez un écha
 
 ## Et si la salle de bain est carrelée ?
 
-Peindre un mur et peindre du carrelage, ce n’est pas la même histoire. Sur une surface lisse, les fabricants demandent d’abord un primaire d’adhérence, puis une laque satinée lessivable ; pour un sol carrelé, ils orientent vers une peinture spécifique pour sol. Si votre projet est de rénover de la faïence plutôt que des murs, notre guide pour [peindre du carrelage](/peindre-un-mur/peinture-carrelage/) détaille le choix du produit, la préparation et l’application.
+Peindre un mur et peindre du carrelage, ce n’est pas la même histoire. Sur une surface lisse, les fabricants demandent d’abord un primaire d’adhérence, puis une laque satinée lessivable ; pour un sol carrelé, ils orientent vers une peinture spécifique pour sol. Si votre projet est de rénover de la faïence plutôt que des murs, notre guide pour [peindre du carrelage](/peindre-un-mur/peinture-carrelage/) détaille le choix du produit, la préparation et l’application. Et pour des meubles de salle de bain en mélaminé ou en bois, les mêmes règles de support que pour la cuisine s’appliquent : voir notre guide pour [peindre des meubles de cuisine](/peindre-un-mur/peinture-meuble-cuisine/).
 
 ## Quand faire appel à un peintre ?
 
