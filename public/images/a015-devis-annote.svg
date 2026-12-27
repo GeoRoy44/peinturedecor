@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="t d">
+  <title id="t">Exemple de devis de peinture annoté</title>
+  <desc id="d">Devis fictif pour une chambre : murs 32,5 m² à 28 € soit 910 €, plafond 12 m² à 38 € soit 456 €, total 1 366 € TTC, avec quatre repères numérotés.</desc>
+  <rect width="760" height="380" fill="#F1F3F3"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1E2424">
+    <text x="30" y="34" font-size="18" font-weight="700">Exemple de devis : chambre de 12 m²</text>
+    <g fill="#EB5E55">
+      <circle cx="430" cy="56" r="11"/>
+      <circle cx="545" cy="56" r="11"/>
+      <circle cx="684" cy="56" r="11"/>
+      <circle cx="360" cy="245" r="11"/>
+      <circle cx="42" cy="289" r="11"/>
+      <circle cx="42" cy="313" r="11"/>
+      <circle cx="42" cy="337" r="11"/>
+      <circle cx="42" cy="361" r="11"/>
+    </g>
+    <g font-size="13" font-weight="700" text-anchor="middle">
+      <text x="430" y="61">1</text>
+      <text x="545" y="61">2</text>
+      <text x="684" y="61">3</text>
+      <text x="360" y="250">4</text>
+      <text x="42" y="294">1</text>
+      <text x="42" y="318">2</text>
+      <text x="42" y="342">3</text>
+      <text x="42" y="366">4</text>
+    </g>
+    <rect x="30" y="70" width="700" height="34" fill="#0C4023"/>
+    <g fill="#F1F3F3" font-weight="700">
+      <text x="42" y="92">Désignation</text>
+      <text x="470" y="92" text-anchor="end">Quantité</text>
+      <text x="600" y="92" text-anchor="end">Prix unit. TTC</text>
+      <text x="718" y="92" text-anchor="end">Total TTC</text>
+    </g>
+    <rect x="30" y="104" width="700" height="40" fill="#FFFFFF"/>
+    <text x="42" y="129">Murs, 2 couches, fournitures comprises</text>
+    <text x="470" y="129" text-anchor="end">32,5 m²</text>
+    <text x="600" y="129" text-anchor="end">28 €</text>
+    <text x="718" y="129" text-anchor="end">910 €</text>
+    <rect x="30" y="144" width="700" height="40" fill="#E6EBEB"/>
+    <text x="42" y="169">Plafond, 2 couches, fournitures comprises</text>
+    <text x="470" y="169" text-anchor="end">12 m²</text>
+    <text x="600" y="169" text-anchor="end">38 €</text>
+    <text x="718" y="169" text-anchor="end">456 €</text>
+    <rect x="30" y="184" width="700" height="40" fill="#D5DDDD"/>
+    <text x="42" y="209" font-weight="700">Total TTC</text>
+    <text x="718" y="209" text-anchor="end" font-weight="700">1 366 €</text>
+    <text x="718" y="250" text-anchor="end">dont 1 241,82 € HT et 124,18 € de TVA à 10 %</text>
+    <text x="62" y="294">Quantité en m² : elle doit rester proche d’un devis à l’autre</text>
+    <text x="62" y="318">Prix unitaire TTC : à comparer aux fourchettes de prix au m²</text>
+    <text x="62" y="342">Total de la ligne = quantité × prix unitaire</text>
+    <text x="62" y="366">TVA à 10 % : taux réduit, sur attestation du client</text>
+  </g>
+</svg>

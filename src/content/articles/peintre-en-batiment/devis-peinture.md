@@ -38,6 +38,11 @@ Vous avez trouvé un peintre, ou deux, et il vous faut maintenant un devis que v
 
 Pour obtenir un devis peinture, décrivez précisément votre chantier à deux ou trois professionnels, faites-les venir voir les murs, puis comparez leurs propositions écrites avant de signer. Le devis est en général gratuit, mais l'entreprise peut le facturer s'il demande un déplacement ou une étude particulière. Elle doit alors vous en informer avant de l'établir ([Service Public](https://www.service-public.gouv.fr/particuliers/vosdroits/F2533)).
 
+<figure class="article__figure">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Farbroller.jpg?width=500" alt="Rouleau à peinture posé près d’un pinceau sur un bac à peinture" width="500" height="375" loading="lazy" decoding="async">
+  <figcaption>Rouleau, pinceau et bac à peinture : le matériel coûte peu, c’est le temps de travail qui pèse dans un devis. Photo : Photocapy, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Farbroller.jpg" rel="noopener">via Wikimedia Commons</a>.</figcaption>
+</figure>
+
 **Avant de contacter un peintre**
 1. **Listez les surfaces :** pièces, murs, plafonds, boiseries. Un petit calcul aide : en entrant vos dimensions dans le [calculateur de budget](/peintre-en-batiment/prix-peintre-au-m2/), vous saurez si un premier devis est dans la bonne fourchette.
 2. **Décrivez l'état des murs :** fissures, cloques, taches d'humidité, ancienne peinture qui s'écaille. La préparation pèse souvent autant que la peinture elle-même : [préparer un mur avant de peindre](/peindre-un-mur/preparer-mur-avant-peinture/) prend du temps, et c'est ce temps que vous payez.
@@ -101,6 +106,10 @@ Prenons une chambre de 3 m sur 4 m, avec 2,50 m sous plafond, une porte et une f
 
 Soit 1 241,82 € HT, plus 124,18 € de TVA à 10 %.
 
+![Exemple de devis de peinture pour une chambre : murs 910 €, plafond 456 €, total 1 366 € TTC, avec quatre repères à vérifier](/images/a015-devis-annote.svg)
+
+*Schéma original PeintureDécor, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Montants fictifs.*
+
 **Ce qu'on lit dans ce devis**
 
 - **Les quantités sont écrites.** Si un autre peintre annonce 40 m² de murs pour la même pièce, l'écart saute aux yeux et vous pouvez lui demander comment il a mesuré.
@@ -152,7 +161,13 @@ Une façade se chiffre autrement, et l'échafaudage change tout. Travaux.com sit
 
 ## Comment comparer deux devis de peinture ?
 
-Comparer deux devis, c'est d'abord vérifier qu'ils parlent du même chantier. Reprenons la chambre : un premier peintre vous remet un devis à 1 366 € TTC, un second à 910 €. Le second n'est pas forcément plus avantageux : en comparant les lignes, on s'aperçoit qu'il ne compte que les murs, et que les 456 € du plafond manquent. Voici ce qui fait le plus souvent diverger deux devis :
+Comparer deux devis, c'est d'abord vérifier qu'ils parlent du même chantier. Reprenons la chambre : un premier peintre vous remet un devis à 1 366 € TTC, un second à 910 €. Le second n'est pas forcément plus avantageux : en comparant les lignes, on s'aperçoit qu'il ne compte que les murs, et que les 456 € du plafond manquent.
+
+![Deux devis pour la même chambre : 1 366 € avec murs et plafond, 910 € avec les murs seuls, l'écart de 456 € correspondant au plafond non chiffré](/images/a015-comparaison.svg)
+
+*Schéma original PeintureDécor, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Montants fictifs.*
+
+Voici ce qui fait le plus souvent diverger deux devis :
 
 - **Les surfaces :** si l'un annonce 32 m² de murs et l'autre 40, l'un des deux a mal mesuré ou a compté les ouvertures différemment.
 - **La préparation :** lessivage, rebouchage, ponçage, sous-couche. Sur un mur abîmé, c'est elle qui explique un écart de prix.
@@ -221,4 +236,5 @@ Pages du service public, de la CAPEB et de Generali lues le 27 décembre 2026. T
 - La Maison Saint-Gobain, [Prix peinture au m²](https://www.lamaisonsaintgobain.fr/guides-travaux/amenagement-interieur/prix-peinture-au-m2)
 - Hemea, [Prix de la peinture au m²](https://www.hemea.com/fr/renovation/revetement-mural/peinture/prix)
 - Local-travaux, [Prix d'un ravalement de façade](https://local-travaux.fr/isolation/prix-ravalement-facade)
+- Photo : Photocapy, [Farbroller](https://commons.wikimedia.org/wiki/File:Farbroller.jpg), licence CC BY-SA 2.0, via Wikimedia Commons (source d'origine : [Flickr](https://www.flickr.com/photos/photocapy/146214216/)). Schémas : PeintureDécor.fr, CC0 1.0.
 - Ces guides de tarifs sont publiés par des plateformes de devis ou des médias travaux : leurs prix sont des repères, pas des tarifs. Seul un devis fait foi.
