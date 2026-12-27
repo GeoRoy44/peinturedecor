@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="t d">
+  <title id="t">Quelle famille de peinture selon le support de façade</title>
+  <desc id="d">Acrylique pour un enduit sain, pliolite pour un fond poudreux ou une ancienne peinture, siloxane pour une façade exposée à la pluie, minérale pour un enduit ancien ou à la chaux.</desc>
+  <rect width="760" height="270" fill="#F1F3F3"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1E2424">
+    <text x="30" y="34" font-size="18" font-weight="700">Quelle famille de peinture selon votre façade ?</text>
+    <rect x="30" y="56" width="165" height="150" fill="#FFFFFF"/>
+    <rect x="209" y="56" width="165" height="150" fill="#FFFFFF"/>
+    <rect x="388" y="56" width="165" height="150" fill="#FFFFFF"/>
+    <rect x="567" y="56" width="165" height="150" fill="#FFFFFF"/>
+    <rect x="30" y="56" width="165" height="36" fill="#0C4023"/>
+    <rect x="209" y="56" width="165" height="36" fill="#0C4023"/>
+    <rect x="388" y="56" width="165" height="36" fill="#0C4023"/>
+    <rect x="567" y="56" width="165" height="36" fill="#0C4023"/>
+    <rect x="30" y="92" width="165" height="4" fill="#EB5E55"/>
+    <rect x="209" y="92" width="165" height="4" fill="#EB5E55"/>
+    <rect x="388" y="92" width="165" height="4" fill="#EB5E55"/>
+    <rect x="567" y="92" width="165" height="4" fill="#EB5E55"/>
+    <g fill="#F1F3F3" font-weight="700" font-size="16">
+      <text x="42" y="80">Acrylique</text>
+      <text x="221" y="80">Pliolite</text>
+      <text x="400" y="80">Siloxane</text>
+      <text x="579" y="80">Minérale</text>
+    </g>
+    <g font-size="13">
+      <text x="42" y="126">Enduit sain,</text>
+      <text x="42" y="148">bien adhérent,</text>
+      <text x="42" y="170">budget serré</text>
+      <text x="221" y="126">Fond poudreux,</text>
+      <text x="221" y="148">ancienne peinture,</text>
+      <text x="221" y="170">odeur de solvant</text>
+      <text x="400" y="126">Façade exposée</text>
+      <text x="400" y="148">à la pluie,</text>
+      <text x="400" y="170">supports minéraux</text>
+      <text x="579" y="126">Enduit ancien</text>
+      <text x="579" y="148">ou à la chaux,</text>
+      <text x="579" y="170">pose exigeante</text>
+    </g>
+    <text x="30" y="236">Une peinture ne tient que sur un support sec, solide, propre et non farinant.</text>
+    <text x="30" y="257" font-size="13">La fiche technique du produit fait foi.</text>
+  </g>
+</svg>
