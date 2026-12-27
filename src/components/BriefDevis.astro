@@ -1,0 +1,303 @@
+---
+import '../styles/diagnostic-humidite.css';
+import '../styles/calculateur-prix.css';
+import '../styles/brief-devis.css';
+
+const logements = [
+  { v: 'appartement', t: 'Appartement' },
+  { v: 'maison', t: 'Maison' }
+];
+
+const pieces = [
+  { v: 'salon / séjour', t: 'Salon / séjour' },
+  { v: 'chambre(s)', t: 'Chambre(s)' },
+  { v: 'cuisine', t: 'Cuisine' },
+  { v: 'salle de bain / WC', t: 'Salle de bain / WC' },
+  { v: 'entrée et couloir', t: 'Entrée, couloir' },
+  { v: 'escalier', t: 'Escalier' }
+];
+
+const etats = [
+  { v: 'bon', t: 'Bon état : peinture saine ou plaque de plâtre' },
+  { v: 'usure', t: 'Usure normale : traces, petits trous' },
+  { v: 'mauvais', t: 'Mauvais état : fissures, reprises, écaillage' }
+];
+
+const teintes = [
+  { v: 'blanc', t: 'Blanc' },
+  { v: 'couleur', t: 'Couleur' }
+];
+
+const fournitures = [
+  { v: 'avec', t: 'Le peintre fournit la peinture' },
+  { v: 'sans', t: 'J’achète la peinture moi-même' }
+];
+
+const occupations = [
+  { v: 'occupé', t: 'Logement occupé pendant les travaux' },
+  { v: 'vide', t: 'Logement vide' }
+];
+
+const delais = [
+  { v: 'dès que possible', t: 'Dès que possible' },
+  { v: 'dans le mois', t: 'Dans le mois' },
+  { v: 'dans les trois mois', t: 'Dans les trois mois' },
+  { v: 'sans urgence', t: 'Sans urgence' }
+];
+---
+<noscript>
+  <p class="diag-noscript">Le générateur de message demande JavaScript. En résumé, demandez à chaque peintre le même chantier décrit de la même façon : pièces, surfaces, état des murs, plafond, qui fournit la peinture, délai souhaité. Faites détailler dans le devis les surfaces, la préparation, le nombre de couches, les protections, les dates de début et de fin, l’acompte et la durée de validité.</p>
+</noscript>
+
+<section class="diag brief" data-brief aria-labelledby="brief-titre" hidden>
+  <span class="hero__kicker">Outil gratuit</span>
+  <h2 id="brief-titre">Préparez votre demande de devis</h2>
+  <p class="diag__intro">Décrivez votre chantier une seule fois : vous obtenez un message à envoyer tel quel à deux ou trois peintres, avec les questions qui permettent de comparer leurs devis. Rien n’est enregistré ni envoyé.</p>
+
+  <form class="diag__form" novalidate>
+    <fieldset class="diag__question">
+      <legend>1. Quel logement ?</legend>
+      <div class="diag__options">
+        {logements.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="logement" value={o.v} checked={o.v === 'appartement'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+      <div class="diag__champs">
+        <label class="diag__champ">Commune (facultatif)<input type="text" name="commune" maxlength="80" autocomplete="address-level2" placeholder="Nantes" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>2. Quelles pièces faut-il peindre ?</legend>
+      <div class="diag__options">
+        {pieces.map((o) => (
+          <label class="diag__option">
+            <input type="checkbox" name="pieces" value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>3. Quelles dimensions ?</legend>
+      <div class="diag__champs">
+        <label class="diag__champ">Surface au sol à peindre (m²)<input type="number" name="surface" inputmode="decimal" min="1" max="1000" step="0.5" placeholder="45" /></label>
+        <label class="diag__champ">Hauteur sous plafond (m)<input type="number" name="hauteur" inputmode="decimal" min="1.8" max="6" step="0.05" value="2.5" /></label>
+      </div>
+      <label class="diag__alerte-option">
+        <input type="checkbox" name="plafond" value="oui" checked />
+        <span>Peindre aussi les plafonds</span>
+      </label>
+      <label class="diag__alerte-option">
+        <input type="checkbox" name="boiseries" value="oui" />
+        <span>Peindre aussi les portes, plinthes et boiseries</span>
+      </label>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>4. Dans quel état sont les murs ?</legend>
+      <div class="diag__options">
+        {etats.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="etat" value={o.v} checked={o.v === 'bon'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>5. Quelle teinte pour les murs ?</legend>
+      <div class="diag__options">
+        {teintes.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="teinte" value={o.v} checked={o.v === 'blanc'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>6. Qui achète la peinture ?</legend>
+      <div class="diag__options">
+        {fournitures.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="fourniture" value={o.v} checked={o.v === 'avec'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>7. Logement et délai</legend>
+      <div class="diag__options">
+        {occupations.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="occupation" value={o.v} checked={o.v === 'occupé'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+      <div class="diag__options">
+        {delais.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="delai" value={o.v} checked={o.v === 'dans le mois'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+      <label class="diag__alerte-option">
+        <input type="checkbox" name="anciennete" value="oui" checked />
+        <span>Le logement est achevé depuis plus de deux ans</span>
+      </label>
+    </fieldset>
+
+    <div class="diag__actions">
+      <button type="submit" class="btn btn--sauge">Préparer mon message <span class="btn__fleche" aria-hidden="true">→</span></button>
+      <button type="reset" class="btn btn--ghost">Recommencer</button>
+    </div>
+  </form>
+
+  <p class="diag__message" data-brief-message role="status" hidden></p>
+
+  <div class="diag__resultat" data-brief-resultat tabindex="-1" aria-live="polite" hidden>
+    <h3>Votre message</h3>
+    <textarea class="brief__sortie" data-brief-sortie readonly rows="18" aria-label="Message de demande de devis à copier"></textarea>
+    <div class="brief__actions">
+      <button type="button" class="btn btn--sauge" data-brief-copier>Copier le message</button>
+      <p class="brief__statut" data-brief-statut role="status"></p>
+    </div>
+    <h4>À demander aussi aux peintres</h4>
+    <ul class="brief__questions" data-brief-questions></ul>
+    <p class="diag__mention">Ce message ne contient aucun prix : il sert à obtenir des devis comparables.</p>
+  </div>
+</section>
+
+<script>
+  const racine = document.querySelector<HTMLElement>('[data-brief]');
+  if (racine) {
+    racine.hidden = false;
+    const emplacement = document.querySelector<HTMLElement>('[data-brief-emplacement]');
+    if (emplacement) emplacement.replaceWith(racine);
+
+    const ETATS: Record<string, string> = {
+      bon: 'bon état (peinture saine ou plaque de plâtre)',
+      usure: 'usure normale (traces, petits trous)',
+      mauvais: 'mauvais état (fissures, reprises, écaillage)'
+    };
+
+    const form = racine.querySelector<HTMLFormElement>('.diag__form')!;
+    const message = racine.querySelector<HTMLElement>('[data-brief-message]')!;
+    const zone = racine.querySelector<HTMLElement>('[data-brief-resultat]')!;
+    const sortie = racine.querySelector<HTMLTextAreaElement>('[data-brief-sortie]')!;
+    const liste = racine.querySelector<HTMLElement>('[data-brief-questions]')!;
+    const statut = racine.querySelector<HTMLElement>('[data-brief-statut]')!;
+    const copier = racine.querySelector<HTMLButtonElement>('[data-brief-copier]')!;
+
+    const nombre = (v: FormDataEntryValue | null) => Number(String(v ?? '').replace(',', '.'));
+    const format = (n: number) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(n);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const surface = nombre(d.get('surface'));
+      const hauteur = nombre(d.get('hauteur'));
+      const pieces = d.getAll('pieces').map(String);
+
+      if (!(surface > 0) || !(hauteur > 0) || pieces.length === 0) {
+        message.textContent = 'Cochez au moins une pièce et indiquez la surface au sol et la hauteur sous plafond.';
+        message.hidden = false;
+        zone.hidden = true;
+        return;
+      }
+      message.hidden = true;
+
+      const logement = String(d.get('logement') ?? 'appartement');
+      const commune = String(d.get('commune') ?? '').trim().slice(0, 80);
+      const plafond = d.get('plafond') === 'oui';
+      const boiseries = d.get('boiseries') === 'oui';
+      const etat = String(d.get('etat') ?? 'bon');
+      const teinte = String(d.get('teinte') ?? 'blanc');
+      const fourniture = String(d.get('fourniture') ?? 'avec');
+      const occupation = String(d.get('occupation') ?? 'occupé');
+      const delai = String(d.get('delai') ?? 'dans le mois');
+      const ancien = d.get('anciennete') === 'oui';
+
+      const lignes: string[] = [
+        'Bonjour,',
+        '',
+        `Je souhaite obtenir un devis détaillé pour des travaux de peinture dans ${logement === 'maison' ? 'ma maison' : 'mon appartement'}${commune ? ` à ${commune}` : ''}.`,
+        '',
+        `Pièces concernées : ${pieces.join(', ')}.`,
+        `Surface au sol : environ ${format(surface)} m², hauteur sous plafond : ${format(hauteur)} m.`,
+        `Plafonds : ${plafond ? 'à peindre' : 'non concernés'}.`,
+        `Portes, plinthes et boiseries : ${boiseries ? 'à peindre' : 'non concernées'}.`,
+        `État des murs : ${ETATS[etat] ?? ETATS.bon}.`,
+        `Teinte des murs : ${teinte === 'couleur' ? 'couleur' : 'blanc'}.`,
+        `Peinture : ${fourniture === 'sans' ? 'je me charge de l’acheter, merci de ne chiffrer que la main-d’œuvre et de me dire quelle peinture prévoir' : 'fournie par vos soins'}.`,
+        `Logement : ${occupation === 'vide' ? 'vide pendant les travaux' : 'occupé pendant les travaux'}.`,
+        `Délai souhaité : ${delai}.`
+      ];
+
+      if (ancien) {
+        lignes.push('Le logement est achevé depuis plus de deux ans : merci d’appliquer le taux de TVA réduit si les conditions sont remplies, je fournirai l’attestation.');
+      }
+
+      lignes.push(
+        '',
+        'Pour pouvoir comparer plusieurs devis, merci de détailler : les surfaces peintes et leur méthode de mesure, la préparation prévue, le nombre de couches et la peinture utilisée, les protections et le nettoyage, les dates de début et de fin des travaux, l’acompte demandé et la durée de validité de l’offre. Merci aussi de me dire si la visite est gratuite.',
+        '',
+        'Cordialement,',
+        '[Votre prénom et nom]',
+        '[Votre téléphone]'
+      );
+
+      sortie.value = lignes.join('\n');
+
+      const questions: string[] = ['La visite et le devis sont-ils gratuits ?'];
+      if (etat !== 'bon') questions.push('La préparation (lessivage, rebouchage, enduit, ponçage) est-elle comprise, et sur quelles surfaces ?');
+      if (pieces.some((p) => p === 'cuisine' || p === 'salle de bain / WC')) questions.push('Quelle peinture est prévue pour les pièces humides ?');
+      if (plafond) questions.push('Le plafond est-il chiffré séparément des murs ?');
+      if (teinte === 'couleur') questions.push('Le changement de teinte demande-t-il une sous-couche supplémentaire ?');
+      questions.push(fourniture === 'sans' ? 'Quelle peinture dois-je acheter, et en quelle quantité ?' : 'Quelles marque et finition de peinture sont prévues ?');
+      if (occupation === 'occupé') questions.push('Qui déplace et protège les meubles ?');
+      if (ancien) questions.push('Le taux de TVA à 10 % est-il appliqué sur le devis ?');
+      questions.push('Quelles sont les dates de début et de fin des travaux, et quel acompte est demandé ?');
+
+      liste.replaceChildren();
+      questions.forEach((q) => {
+        const li = document.createElement('li');
+        li.textContent = q;
+        liste.appendChild(li);
+      });
+
+      statut.textContent = '';
+      zone.hidden = false;
+      zone.focus();
+    });
+
+    copier.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(sortie.value);
+        statut.textContent = 'Message copié.';
+      } catch {
+        sortie.select();
+        statut.textContent = document.execCommand('copy') ? 'Message copié.' : 'Sélectionnez le texte puis copiez-le (Ctrl+C).';
+      }
+    });
+
+    form.addEventListener('reset', () => {
+      zone.hidden = true;
+      message.hidden = true;
+      sortie.value = '';
+      liste.replaceChildren();
+      statut.textContent = '';
+    });
+  }
+</script>
