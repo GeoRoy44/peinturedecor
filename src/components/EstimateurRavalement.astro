@@ -1,0 +1,272 @@
+---
+import '../styles/diagnostic-humidite.css';
+import '../styles/calculateur-prix.css';
+
+const biens = [
+  { v: 'maison', t: 'Maison individuelle' },
+  { v: 'immeuble', t: 'Immeuble ou copropriété' }
+];
+
+const finitions = [
+  { v: 'peinture', t: 'Peinture seule (enduit en bon état)' },
+  { v: 'simple', t: 'Ravalement simple : nettoyage, réparations, peinture' },
+  { v: 'enduit', t: 'Ravalement avec enduit complet' },
+  { v: 'ite', t: 'Ravalement avec isolation par l’extérieur' }
+];
+---
+<noscript>
+  <p class="diag-noscript">L’estimateur demande JavaScript. En résumé : comptez de 30 à 50 € le m² pour un ravalement simple, de 50 à 100 € avec un enduit complet et de 100 à 200 € avec isolation par l’extérieur, échafaudage en plus (Travaux.com, 2026).</p>
+</noscript>
+
+<section class="diag" data-rav aria-labelledby="rav-titre" hidden>
+  <span class="hero__kicker">Outil gratuit</span>
+  <h2 id="rav-titre">Estimez le budget de votre ravalement</h2>
+  <p class="diag__intro">Choisissez votre type de bien, vos dimensions et la finition pour obtenir une fourchette. Elle reprend les guides de prix de 2026 : seul un devis après visite fait foi.</p>
+
+  <form class="diag__form" novalidate>
+    <fieldset class="diag__question">
+      <legend>1. De quel type de bien s’agit-il ?</legend>
+      <div class="diag__options">
+        {biens.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="bien" value={o.v} checked={o.v === 'maison'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question" data-bloc="maison">
+      <legend>2. Quelles sont les dimensions de la maison ?</legend>
+      <div class="diag__champs">
+        <label class="diag__champ">Longueur (m)<input type="number" name="longueur" inputmode="decimal" min="1" max="100" step="0.1" placeholder="10" /></label>
+        <label class="diag__champ">Largeur (m)<input type="number" name="largeur" inputmode="decimal" min="1" max="100" step="0.1" placeholder="8" /></label>
+        <label class="diag__champ">Nombre de niveaux<input type="number" name="niveaux" inputmode="numeric" min="1" max="5" step="1" value="1" /></label>
+        <label class="diag__champ">Hauteur d’un niveau (m)<input type="number" name="hauteur" inputmode="decimal" min="2" max="5" step="0.1" value="2.7" /></label>
+        <label class="diag__champ">Nombre de portes<input type="number" name="portes" inputmode="numeric" min="0" max="10" step="1" value="1" /></label>
+        <label class="diag__champ">Nombre de fenêtres<input type="number" name="fenetres" inputmode="numeric" min="0" max="40" step="1" value="6" /></label>
+        <label class="diag__champ">Surface de façade connue (m², facultatif)<input type="number" name="surfaceConnue" inputmode="decimal" min="1" max="3000" step="1" placeholder="Laissez vide pour calculer" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question" data-bloc="immeuble" hidden>
+      <legend>2. Quelle est la surface de la façade ?</legend>
+      <div class="diag__champs">
+        <label class="diag__champ">Surface de façade (m²)<input type="number" name="surfaceImmeuble" inputmode="decimal" min="1" max="5000" step="1" placeholder="250" /></label>
+        <label class="diag__champ">Nombre de lots<input type="number" name="lots" inputmode="numeric" min="1" max="500" step="1" value="10" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>3. Quelle finition envisagez-vous ?</legend>
+      <div class="diag__options">
+        {finitions.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="finition" value={o.v} checked={o.v === 'simple'} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>4. Options</legend>
+      <label class="diag__alerte-option">
+        <input type="checkbox" name="echafaudage" value="oui" checked />
+        <span>Ajouter l’échafaudage au budget</span>
+      </label>
+      <label class="diag__alerte-option">
+        <input type="checkbox" name="complexe" value="oui" />
+        <span>Accès difficile ou façade travaillée (balcons, moulures, rue étroite)</span>
+      </label>
+    </fieldset>
+
+    <div class="diag__actions">
+      <button type="submit" class="btn btn--sauge">Estimer mon budget <span class="btn__fleche" aria-hidden="true">→</span></button>
+      <button type="reset" class="btn btn--ghost">Recommencer</button>
+    </div>
+  </form>
+
+  <p class="diag__message" data-rav-message role="status" hidden></p>
+  <div class="diag__resultat" data-rav-resultat tabindex="-1" aria-live="polite" hidden></div>
+</section>
+
+<script>
+  type Plage = [number, number];
+
+  const racine = document.querySelector<HTMLElement>('[data-rav]');
+  if (racine) {
+    racine.hidden = false;
+
+    const PRIX: Record<string, Plage> = {
+      peinture: [20, 50],
+      simple: [30, 50],
+      enduit: [50, 100],
+      ite: [100, 200]
+    };
+    const NOMS: Record<string, string> = {
+      peinture: 'Peinture seule',
+      simple: 'Ravalement simple',
+      enduit: 'Ravalement avec enduit complet',
+      ite: 'Ravalement avec isolation par l’extérieur'
+    };
+    const ECHAFAUDAGE: Plage = [4, 25];
+    const COMPLEXE: Plage = [1.1, 1.3];
+    const PORTE = 2;
+    const FENETRE = 1.5;
+
+    const form = racine.querySelector<HTMLFormElement>('.diag__form')!;
+    const zone = racine.querySelector<HTMLElement>('[data-rav-resultat]')!;
+    const message = racine.querySelector<HTMLElement>('[data-rav-message]')!;
+    const blocMaison = racine.querySelector<HTMLElement>('[data-bloc="maison"]')!;
+    const blocImmeuble = racine.querySelector<HTMLElement>('[data-bloc="immeuble"]')!;
+
+    const el = (balise: string, texte?: string, classe?: string) => {
+      const n = document.createElement(balise);
+      if (texte) n.textContent = texte;
+      if (classe) n.className = classe;
+      return n;
+    };
+
+    const nombre = (v: FormDataEntryValue | null) => Number(String(v ?? '').replace(',', '.'));
+    const surfaceFr = (n: number) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(n);
+    const euros = (n: number) => {
+      const pas = n >= 10000 ? 100 : 50;
+      return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(Math.round(n / pas) * pas) + ' €';
+    };
+
+    const liste = (items: string[]) => {
+      const ul = el('ul');
+      items.forEach((t) => ul.appendChild(el('li', t)));
+      return ul;
+    };
+
+    const lien = (href: string, texte: string, externe = false) => {
+      const li = el('li');
+      const a = el('a', texte);
+      a.setAttribute('href', href);
+      if (externe) a.setAttribute('rel', 'noopener');
+      li.appendChild(a);
+      return li;
+    };
+
+    const budget = (surface: number, cle: string, echafaudage: boolean, complexe: boolean): Plage => {
+      let mini = surface * PRIX[cle][0];
+      let maxi = surface * PRIX[cle][1];
+      if (complexe) {
+        mini *= COMPLEXE[0];
+        maxi *= COMPLEXE[1];
+      }
+      if (echafaudage) {
+        mini += surface * ECHAFAUDAGE[0];
+        maxi += surface * ECHAFAUDAGE[1];
+      }
+      return [mini, maxi];
+    };
+
+    const afficherBlocs = () => {
+      const bien = String(new FormData(form).get('bien') ?? 'maison');
+      blocMaison.hidden = bien !== 'maison';
+      blocImmeuble.hidden = bien !== 'immeuble';
+    };
+
+    form.querySelectorAll<HTMLInputElement>('input[name="bien"]').forEach((r) => r.addEventListener('change', afficherBlocs));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const bien = String(d.get('bien') ?? 'maison');
+      const finition = String(d.get('finition') ?? 'simple');
+      const echafaudage = d.get('echafaudage') === 'oui';
+      const complexe = d.get('complexe') === 'oui';
+
+      let surface = 0;
+      let detailSurface = '';
+      let lots = 1;
+
+      if (bien === 'maison') {
+        const connue = nombre(d.get('surfaceConnue'));
+        if (connue > 0) {
+          surface = connue;
+          detailSurface = `Surface de façade saisie : ${surfaceFr(surface)} m².`;
+        } else {
+          const longueur = nombre(d.get('longueur'));
+          const largeur = nombre(d.get('largeur'));
+          const niveaux = Math.max(1, Math.floor(nombre(d.get('niveaux'))) || 1);
+          const hauteur = nombre(d.get('hauteur'));
+          const portes = Math.max(0, Math.floor(nombre(d.get('portes'))) || 0);
+          const fenetres = Math.max(0, Math.floor(nombre(d.get('fenetres'))) || 0);
+          if (!(longueur > 0) || !(largeur > 0) || !(hauteur > 0)) {
+            message.textContent = 'Indiquez la longueur, la largeur et la hauteur, ou la surface de façade si vous la connaissez.';
+            message.hidden = false;
+            zone.hidden = true;
+            return;
+          }
+          surface = Math.max(0, 2 * (longueur + largeur) * niveaux * hauteur - portes * PORTE - fenetres * FENETRE);
+          detailSurface = `Surface de façade : ${surfaceFr(surface)} m² (périmètre × ${niveaux} niveau${niveaux > 1 ? 'x' : ''} × ${surfaceFr(hauteur)} m, moins ${surfaceFr(PORTE)} m² par porte et ${surfaceFr(FENETRE)} m² par fenêtre, pignons non comptés).`;
+        }
+      } else {
+        surface = nombre(d.get('surfaceImmeuble'));
+        lots = Math.max(1, Math.floor(nombre(d.get('lots'))) || 1);
+        detailSurface = `Surface de façade saisie : ${surfaceFr(surface)} m².`;
+      }
+
+      if (!(surface > 0)) {
+        message.textContent = 'La surface de façade doit être supérieure à zéro.';
+        message.hidden = false;
+        zone.hidden = true;
+        return;
+      }
+      message.hidden = true;
+
+      const [mini, maxi] = budget(surface, finition, echafaudage, complexe);
+
+      zone.replaceChildren();
+      zone.appendChild(el('h3', 'Budget indicatif'));
+      zone.appendChild(el('p', `${euros(mini)} à ${euros(maxi)}`, 'diag__chiffre'));
+      zone.appendChild(el('p', `${NOMS[finition]}, main-d’œuvre et fournitures comprises. Les guides ne précisent pas toujours si leurs prix sont HT ou TTC : demandez-le sur chaque devis.`));
+
+      if (bien === 'immeuble' && lots > 1) {
+        zone.appendChild(el('p', `Soit environ ${euros(mini / lots)} à ${euros(maxi / lots)} par lot à tantièmes égaux. La répartition réelle suit les tantièmes de chacun.`));
+      }
+
+      zone.appendChild(el('h4', 'Hypothèses retenues'));
+      zone.appendChild(liste([
+        detailSurface,
+        `${NOMS[finition]} : ${PRIX[finition][0]} à ${PRIX[finition][1]} € le m².`,
+        echafaudage ? `Échafaudage ajouté : ${ECHAFAUDAGE[0]} à ${ECHAFAUDAGE[1]} € le m². Les guides vont de 4 à 40 € : vérifiez la ligne au devis.` : 'Échafaudage non compté.',
+        complexe ? 'Accès difficile ou façade travaillée : de 10 à 30 % ajoutés au coût.' : 'Accès standard, façade sans éléments particuliers.'
+      ]));
+
+      zone.appendChild(el('h4', 'Pour la même surface'));
+      const comparaison = Object.keys(PRIX).map((cle) => {
+        const [a, b] = budget(surface, cle, echafaudage, complexe);
+        return `${NOMS[cle]} : ${euros(a)} à ${euros(b)}`;
+      });
+      zone.appendChild(liste(comparaison));
+
+      if (finition === 'ite') {
+        zone.appendChild(el('p', 'Avec isolation, la TVA peut descendre à 5,5 % et une copropriété peut prétendre à MaPrimeRénov’ Copropriété dans un projet de rénovation énergétique global. Les conditions évoluent : renseignez-vous auprès de France Rénov’ avant le vote.'));
+      }
+
+      zone.appendChild(el('h4', 'Pour aller plus loin'));
+      const ul = el('ul', undefined, 'diag__liens');
+      ul.appendChild(lien('/peintre-en-batiment/devis-peinture/', 'Comprendre un devis de façadier ligne par ligne'));
+      ul.appendChild(lien('/peinture-facade/', 'Choisir la peinture de façade'));
+      ul.appendChild(lien('/peintre-en-batiment/', 'Trouver un peintre en bâtiment'));
+      if (finition === 'ite') ul.appendChild(lien('https://france-renov.gouv.fr/aides/maprimerenov-copropriete', 'MaPrimeRénov’ Copropriété sur France Rénov’', true));
+      zone.appendChild(ul);
+
+      zone.appendChild(el('p', 'Estimation fondée sur Travaux.com (2026), recoupé avec Ootravaux et Hellio : seul un devis après visite fait foi.', 'diag__mention'));
+      zone.hidden = false;
+      zone.focus();
+    });
+
+    form.addEventListener('reset', () => {
+      zone.hidden = true;
+      zone.replaceChildren();
+      message.hidden = true;
+      window.setTimeout(afficherBlocs, 0);
+    });
+  }
+</script>
