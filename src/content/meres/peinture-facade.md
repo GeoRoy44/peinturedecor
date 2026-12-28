@@ -5,7 +5,7 @@ description: "Peinture façade : choisir entre acrylique, pliolite, siloxane ou 
 motCle: "peinture façade"
 idPlan: "A016"
 date: 2026-12-27
-maj: 2026-12-27
+maj: 2026-12-28
 ---
 
 Pour peindre une façade, choisissez la peinture selon l’état du support, préparez-le avant tout autre geste, puis appliquez deux couches par temps sec. Une acrylique convient à un enduit sain, une pliolite à un fond poudreux ou déjà peint, une siloxane à une façade exposée à la pluie et une peinture minérale à un enduit ancien. Les guides de 2026 situent le budget entre 15 et 60 € le m² : l’écart tient surtout à ce que le prix comprend, comme l’échafaudage, la préparation et les réparations.
@@ -96,6 +96,8 @@ Pour estimer les litres, multipliez la surface par le nombre de couches, puis di
 
 Pour comprendre un devis de façadier ligne par ligne, lisez le guide sur le [devis peinture](/peintre-en-batiment/devis-peinture/). Le [prix d’un peintre au m²](/peintre-en-batiment/prix-peintre-au-m2/) détaille les tarifs d’intérieur.
 
+Si votre projet va au-delà de la peinture seule, avec un enduit à refaire ou une isolation par l’extérieur, le guide sur le [prix d’un ravalement de façade](/peinture-facade/ravalement-facade-prix/) compare les finitions, chiffre une maison ou une copropriété et propose un estimateur gratuit.
+
 ## Peindre soi-même ou faire appel à un façadier ?
 
 On peut peindre soi-même une façade accessible depuis le sol et en bon état. Le travail en hauteur change la donne : dès qu’il faut un échafaudage, celui-ci devient un poste majeur du budget et un sujet de sécurité. Un support à réparer, des fissures qui bougent ou un fond humide justifient aussi un diagnostic par un professionnel.
@@ -114,6 +116,8 @@ Une déclaration préalable est aussi nécessaire, même à l’identique, dans 
 **Le ravalement obligatoire**
 
 Il n’existe pas de règle nationale des dix ans. Seules certaines communes, par arrêté préfectoral, imposent un ravalement au moins une fois tous les dix ans ; le Service Public cite notamment Paris, Lyon et Nantes. Dans les autres communes, aucune périodicité n’est prévue, selon la [fiche du Service Public sur le ravalement](https://www.service-public.gouv.fr/particuliers/vosdroits/F640). Le maire peut alors enjoindre un propriétaire de faire ses travaux.
+
+Les règles de vote en copropriété, la TVA et les aides pour un ravalement avec isolation sont détaillées dans le guide sur le [prix d’un ravalement de façade](/peinture-facade/ravalement-facade-prix/).
 
 ## Questions fréquentes
 
