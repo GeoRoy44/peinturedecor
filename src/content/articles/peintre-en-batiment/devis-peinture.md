@@ -6,7 +6,7 @@ idPlan: "A015"
 niveau: "fille"
 parent: "peintre-en-batiment"
 date: 2026-12-27
-maj: 2026-12-27
+maj: 2026-12-28
 widget: "brief-devis"
 faq:
   - q: "Un devis de peinture est-il gratuit ?"
@@ -159,6 +159,8 @@ Un plafond coûte plus cher qu'un mur, mais les guides ne s'accordent pas sur l'
 
 Une façade se chiffre autrement, et l'échafaudage change tout. Travaux.com situe la peinture de façade de [20 à 50 € le m²](https://www.travaux.com/construction-renovation-maison/guide-des-prix/prix-du-ravalement-de-facade) et un ravalement classique entre 30 et 100 €. Local-travaux annonce 20 à 55 € TTC le m² pour une simple mise en peinture et 40 à 130 € quand l'enduit est refait, [hors échafaudage](https://local-travaux.fr/isolation/prix-ravalement-facade). Les sources ne donnent pas le même prix pour l'échafaudage : environ 4 € le m² chez Travaux.com, 10 à 25 € chez Local-travaux. Demandez donc si l'échafaudage figure dans le devis ou s'il est facturé à part, et à quel prix.
 
+Pour estimer le budget d'une maison ou d'une copropriété avant de demander des devis, le guide sur le [prix d'un ravalement de façade](/peinture-facade/ravalement-facade-prix/) propose un estimateur gratuit, avec les prix par finition, la TVA et les aides.
+
 ## Comment comparer deux devis de peinture ?
 
 Comparer deux devis, c'est d'abord vérifier qu'ils parlent du même chantier. Reprenons la chambre : un premier peintre vous remet un devis à 1 366 € TTC, un second à 910 €. Le second n'est pas forcément plus avantageux : en comparant les lignes, on s'aperçoit qu'il ne compte que les murs, et que les 456 € du plafond manquent.
@@ -193,7 +195,7 @@ Pour des travaux courants chez un particulier, aucun texte ne fixe de plafond d'
 
 Si une peinture cloque ou s'écaille après le chantier, c'est la responsabilité contractuelle du peintre qui joue : cinq ans selon la CAPEB, et non deux comme on l'entend souvent. Signalez le défaut par lettre recommandée avec accusé de réception, en décrivant le problème et en joignant des photos. Pour comprendre ce qui se passe, [pourquoi une peinture cloque](/peindre-un-mur/peinture-qui-cloque/) détaille les causes les plus courantes.
 
-> **Le saviez-vous ?** Un peintre n'est généralement pas tenu de souscrire une garantie décennale pour de la peinture décorative, intérieure ou extérieure. Elle devient courante pour les [ravalements en peinture](https://www.capeb.fr/actualites/prestations-de-peinture-et-garantie-decennale) : pour une façade, demandez l'attestation d'assurance.
+> **Le saviez-vous ?** Un peintre n'est généralement pas tenu de souscrire une garantie décennale pour de la peinture décorative, intérieure ou extérieure. Elle devient courante pour les [ravalements en peinture](https://www.capeb.fr/actualites/prestations-de-peinture-et-garantie-decennale) : pour une façade, demandez l'attestation d'assurance, et reportez-vous aux [lignes à exiger sur un devis de ravalement](/peinture-facade/ravalement-facade-prix/).
 
 ## Questions fréquentes
 
