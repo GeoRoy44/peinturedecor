@@ -5,7 +5,7 @@ description: "Calculez la quantité de peinture, préparez le support et appliqu
 motCle: "peindre un mur"
 idPlan: "A001"
 date: 2026-10-28
-maj: 2026-12-28
+maj: 2026-12-30
 ---
 
 Pour peindre un mur, vérifiez d’abord son état. Protégez ensuite la pièce, préparez le support et appliquez la peinture des bords vers le centre. Au rouleau, raccordez chaque zone à la précédente tant que son bord est frais : vous éviterez ainsi de marquer la jonction.
@@ -77,7 +77,7 @@ Ce guide suit la mise en peinture d’un mur intérieur. Pour vous orienter dans
 - La [rubrique outils et comparatifs](/meilleure-peinture-interieure/) rassemble les outils disponibles, dont le simulateur, et accueillera les comparatifs de produits et de matériel.
 - La [rubrique extérieur et façade](/peinture-facade/) est dédiée aux projets extérieurs, distincts de la méthode intérieure présentée ici.
 
-La rubrique peinture décorative est encore en cours de constitution : ses guides détaillés ne sont pas encore disponibles. Pour l’extérieur, la page [peinture de façade](/peinture-facade/) et le guide sur le [prix d’un ravalement de façade](/peinture-facade/ravalement-facade-prix/) sont déjà en ligne.
+La rubrique peinture décorative est encore en cours de constitution : ses guides détaillés ne sont pas encore disponibles. Pour l’extérieur, la page [peinture de façade](/peinture-facade/), le guide sur le [prix d’un ravalement de façade](/peinture-facade/ravalement-facade-prix/) et le guide pour [choisir une peinture extérieure selon le support](/peinture-facade/peinture-exterieure/) sont déjà en ligne.
 
 ## Questions fréquentes
 

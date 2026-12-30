@@ -5,7 +5,7 @@ description: "Peinture façade : choisir entre acrylique, pliolite, siloxane ou 
 motCle: "peinture façade"
 idPlan: "A016"
 date: 2026-12-27
-maj: 2026-12-28
+maj: 2026-12-30
 ---
 
 Pour peindre une façade, choisissez la peinture selon l’état du support, préparez-le avant tout autre geste, puis appliquez deux couches par temps sec. Une acrylique convient à un enduit sain, une pliolite à un fond poudreux ou déjà peint, une siloxane à une façade exposée à la pluie et une peinture minérale à un enduit ancien. Les guides de 2026 situent le budget entre 15 et 60 € le m² : l’écart tient surtout à ce que le prix comprend, comme l’échafaudage, la préparation et les réparations.
@@ -37,7 +37,7 @@ Le prix du litre suit la même logique : un guide de façadier relève de 8 à 1
 
 ### Et pour un crépi ou un enduit extérieur ?
 
-Une peinture pour crépi extérieur est une peinture de façade appliquée sur un enduit : le choix suit donc les mêmes règles. Sur un enduit minéral ou un crépi, les guides orientent plutôt vers une siloxane ou une peinture minérale, car elles laissent respirer le mur. Testez d’abord le support : s’il farine ou s’il est très absorbant, il demande un traitement avant la finition. Pour l’outil et la quantité, suivez la fiche technique du produit choisi.
+Une peinture pour crépi extérieur est une peinture de façade appliquée sur un enduit : le choix suit donc les mêmes règles. Sur un enduit minéral ou un crépi, les guides orientent plutôt vers une siloxane ou une peinture minérale, car elles laissent respirer le mur. Testez d’abord le support : s’il farine ou s’il est très absorbant, il demande un traitement avant la finition. Pour l’outil et la quantité, suivez la fiche technique du produit choisi. Pour les autres supports (bois, sol, béton, métal, PVC), le guide sur la [peinture extérieure selon le support](/peinture-facade/peinture-exterieure/) complète cette page.
 
 ## Comment préparer la façade avant de peindre ?
 
