@@ -1,0 +1,291 @@
+---
+import '../styles/diagnostic-humidite.css';
+
+const supports = [
+  { v: 'bois', t: 'Bois (volets, portail, bardage, porte)' },
+  { v: 'crepi', t: 'Mur en crépi ou enduit' },
+  { v: 'parpaing', t: 'Mur en parpaing ou béton brut' },
+  { v: 'brique', t: 'Brique ou pierre apparente' },
+  { v: 'sol', t: 'Sol : terrasse, garage, dalle béton' },
+  { v: 'fer', t: 'Fer ou acier (portail, garde-corps)' },
+  { v: 'alu', t: 'Aluminium (portail, menuiseries)' },
+  { v: 'pvc', t: 'PVC (volets, fenêtres)' }
+];
+
+const etats = [
+  { v: 'sain', t: 'Sain, propre, finition intacte' },
+  { v: 'ecaille', t: 'Écaillé, cloqué ou peinture qui part par endroits' },
+  { v: 'farine', t: 'Poudreux : une poudre reste sur la main' },
+  { v: 'humide', t: 'Humide, moussu ou verdi' }
+];
+
+const expositions = [
+  { v: 'soleil', t: 'Plein soleil (sud ou ouest)' },
+  { v: 'ombre', t: 'Nord, mi-ombre ou abrité' },
+  { v: 'passage', t: 'Passage fréquent (pas, roues, mains)' }
+];
+---
+<noscript>
+  <p class="diag-noscript">Le sélecteur demande JavaScript. En résumé : choisissez la peinture d’après le support (bois, mur, sol, fer, aluminium ou PVC), préparez-le (nettoyage, ponçage, primaire adapté), peignez entre 5 et 35 °C sous 80 % d’humidité de l’air, et suivez la fiche technique du produit.</p>
+</noscript>
+
+<section class="diag" data-spe aria-labelledby="spe-titre" hidden>
+  <span class="hero__kicker">Outil gratuit</span>
+  <h2 id="spe-titre">Quelle peinture extérieure pour votre support ?</h2>
+  <p class="diag__intro">Répondez à trois questions pour connaître la famille de peinture, la préparation et les points de vigilance. Cet outil oriente : la fiche technique du produit fait foi.</p>
+
+  <form class="diag__form" novalidate>
+    <fieldset class="diag__question">
+      <legend>1. Que voulez-vous peindre ?</legend>
+      <div class="diag__options">
+        {supports.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="support" value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>2. Dans quel état est-il ?</legend>
+      <div class="diag__options">
+        {etats.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="etat" value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="diag__question">
+      <legend>3. Quelle exposition ou quel usage ?</legend>
+      <div class="diag__options">
+        {expositions.map((o) => (
+          <label class="diag__option">
+            <input type="radio" name="expo" value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="diag__actions">
+      <button type="submit" class="btn btn--sauge">Voir la peinture adaptée <span class="btn__fleche" aria-hidden="true">→</span></button>
+      <button type="reset" class="btn btn--ghost">Recommencer</button>
+    </div>
+  </form>
+
+  <p class="diag__message" data-spe-message role="status" hidden></p>
+  <div class="diag__resultat" data-spe-resultat tabindex="-1" aria-live="polite" hidden></div>
+</section>
+
+<script>
+  type Lien = { href: string; texte: string };
+  type Fiche = { titre: string; peinture: string; faire: string[]; liens: Lien[] };
+  type Note = { texte: string; liens: Lien[] };
+
+  const racine = document.querySelector<HTMLElement>('[data-spe]');
+  if (racine) {
+    racine.hidden = false;
+    const emplacement = document.querySelector<HTMLElement>('[data-spe-emplacement]');
+    if (emplacement) emplacement.replaceWith(racine);
+
+    const sousCouche: Lien = { href: '/peindre-un-mur/sous-couche-peinture/', texte: 'Sous-couche : obligatoire ou pas' };
+    const preparer: Lien = { href: '/peindre-un-mur/preparer-mur-avant-peinture/', texte: 'Préparer un mur avant de peindre' };
+    const cloque: Lien = { href: '/peindre-un-mur/peinture-qui-cloque/', texte: 'Peinture qui cloque : causes et réparation' };
+    const carrelage: Lien = { href: '/peindre-un-mur/peinture-carrelage/', texte: 'Peindre un support lisse' };
+    const facade: Lien = { href: '/peinture-facade/', texte: 'Peinture de façade : produits et démarches' };
+    const ravalement: Lien = { href: '/peinture-facade/ravalement-facade-prix/', texte: 'Prix d’un ravalement de façade' };
+    const devis: Lien = { href: '/peintre-en-batiment/devis-peinture/', texte: 'Lire et comparer un devis' };
+    const peintre: Lien = { href: '/peintre-en-batiment/', texte: 'Trouver un peintre en bâtiment' };
+
+    const fiches: Record<string, Fiche> = {
+      bois: {
+        titre: 'Bois extérieur',
+        peinture: 'Une peinture microporeuse pour une couleur opaque, ou une lasure si vous voulez garder le veinage. Le saturateur ou l’huile laissent un aspect naturel, mais demandent une réapplication régulière.',
+        faire: [
+          'Poncez légèrement, retirez ce qui n’adhère plus et décapez si l’ancien film est craquelé.',
+          'Nettoyez et dépoussiérez. Sur une ancienne lasure, Sikkens demande un test de détrempe à l’alcool à brûler avant de recouvrir.',
+          'Selon la fiche, posez une sous-couche sur un bois dense ou tannique, ou un primaire sur un résineux neuf ou l’aubier.',
+          'Appliquez deux couches en respectant le délai de recouvrement du produit.'
+        ],
+        liens: [sousCouche, preparer]
+      },
+      crepi: {
+        titre: 'Mur en crépi ou enduit',
+        peinture: 'Une acrylique sur un enduit sain, une siloxane si la façade reçoit la pluie, une pliolite ou un fixateur si le fond farine. Identifiez l’ancienne peinture : une acrylique sur une pliolite risque de se décoller, selon un façadier.',
+        faire: [
+          'Nettoyez la façade et traitez les mousses avec un produit adapté.',
+          'Rebouchez les fissures fines ; celles qui bougent encore demandent un système d’imperméabilité.',
+          'Fixez le fond s’il farine ou absorbe beaucoup.',
+          'Appliquez deux couches par temps sec, face par face.'
+        ],
+        liens: [facade, ravalement]
+      },
+      parpaing: {
+        titre: 'Mur en parpaing ou béton brut',
+        peinture: 'Une peinture de façade posée sur une sous-couche d’accrochage ou un fixateur de fond : ces supports absorbent beaucoup. Sur un parpaing, un enduit de parement donne souvent un résultat plus durable que la peinture seule.',
+        faire: [
+          'Versez un peu d’eau sur le mur : si elle disparaît aussitôt, posez un fixateur de fond avant la sous-couche.',
+          'Nettoyez, dépoussiérez et laissez sécher.',
+          'Posez la sous-couche, puis deux couches de peinture façade.'
+        ],
+        liens: [sousCouche, facade]
+      },
+      brique: {
+        titre: 'Brique ou pierre apparente',
+        peinture: 'Souvent aucune peinture : un hydrofuge incolore protège sans changer l’aspect de la brique ou de la pierre.',
+        faire: [
+          'Nettoyez et traitez les mousses.',
+          'Appliquez l’hydrofuge selon la fiche du produit.',
+          'Si vous souhaitez peindre ou changer l’aspect de la façade, une déclaration préalable en mairie peut être nécessaire.'
+        ],
+        liens: [facade, ravalement]
+      },
+      sol: {
+        titre: 'Sol extérieur : terrasse, garage, dalle béton',
+        peinture: 'Une peinture de sol : acrylique en phase aqueuse pour une terrasse ou un balcon piéton, polyuréthane pour une rampe ou un garage exposé, époxy seulement à l’abri, car il jaunit sous les UV.',
+        faire: [
+          'Laissez un béton neuf sécher au moins 28 jours ; certaines fiches vont jusqu’à trois mois.',
+          'Nettoyez à fond et dégraissez les taches d’huile ou de carburant.',
+          'Testez l’humidité : un film plastique collé à l’adhésif pendant 24 heures, sans gouttes dessous. Les fiches visent moins de 4 % d’humidité.',
+          'Testez l’absorption : une goutte d’eau doit être absorbée en 60 à 240 secondes. Si elle perle, dépolissez la dalle avant de peindre.',
+          'Ajoutez de l’antidérapant si la surface peut être mouillée.',
+          'Sauf indication contraire, le NF DTU 59.3 prévoit 48 heures avant de marcher dessus, 72 heures pour le mobilier et 7 jours pour un véhicule léger.'
+        ],
+        liens: [cloque, devis]
+      },
+      fer: {
+        titre: 'Fer ou acier',
+        peinture: 'Un primaire antirouille, puis une finition antirouille en deux couches.',
+        faire: [
+          'Éliminez la rouille et la calamine (brosse métallique, ou abrasif sur de grandes surfaces).',
+          'Dégraissez et dépoussiérez.',
+          'Au besoin, passez un convertisseur de rouille et attendez 12 à 24 heures avant le primaire.',
+          'Posez le primaire juste après la préparation, puis la finition dans le délai de la fiche (trois mois maximum chez Tollens).'
+        ],
+        liens: [sousCouche, devis]
+      },
+      alu: {
+        titre: 'Aluminium',
+        peinture: 'Un primaire pour métaux non ferreux, puis une finition adaptée. Un primaire pour acier ne convient pas automatiquement.',
+        faire: [
+          'Nettoyez et dégraissez à fond : l’aluminium est lisse et peu poreux.',
+          'Poncez légèrement. Sur un revêtement thermolaqué, vérifiez l’adhérence de l’ancien film puis matez-le uniformément.',
+          'Posez le primaire pour aluminium, puis la finition en deux couches.'
+        ],
+        liens: [carrelage, peintre]
+      },
+      pvc: {
+        titre: 'PVC',
+        peinture: 'Un primaire suivi d’une peinture extérieure, ou une peinture spéciale PVC en deux couches. Tous les plastiques ne se peignent pas : vérifiez la fiche du produit.',
+        faire: [
+          'Lessivez avec un produit dégraissant, rincez et laissez sécher.',
+          'Poncez légèrement pour dépolir, puis dépoussiérez.',
+          'Évitez les teintes très sombres sur un PVC exposé au soleil.'
+        ],
+        liens: [carrelage, preparer]
+      }
+    };
+
+    const notesEtat: Record<string, Note> = {
+      ecaille: {
+        texte: 'Retirez ce qui n’adhère plus, puis poncez. Peindre par-dessus une peinture qui cloque ou s’écaille ne règle rien : cherchez d’abord la cause.',
+        liens: [cloque]
+      },
+      farine: {
+        texte: 'Une poudre sur la main signale un fond à fixer. Posez un fixateur avant la peinture.',
+        liens: [sousCouche]
+      },
+      humide: {
+        texte: 'Ne peignez pas sur un support humide. Les fiches demandent par exemple moins de 5 % d’humidité sur une maçonnerie et moins de 4 % sur une dalle. Traitez les mousses et cherchez l’origine de l’humidité.',
+        liens: [devis]
+      }
+    };
+
+    const notesExpo: Record<string, string> = {
+      soleil: 'Plein soleil : une teinte claire ou intermédiaire limite l’échauffement, surtout sur du PVC. Peignez hors plein soleil, sur un support qui n’est pas brûlant.',
+      ombre: 'Au nord ou à l’ombre, le séchage est plus lent et la rosée s’attarde : peignez en milieu de journée, par temps sec, et respectez les délais de la fiche.',
+      passage: 'Passage fréquent : une finition satinée ou brillante se nettoie plus facilement sur les menuiseries et le métal ; sur un sol ou une marche, ajoutez de l’antidérapant.'
+    };
+
+    const form = racine.querySelector<HTMLFormElement>('.diag__form')!;
+    const zone = racine.querySelector<HTMLElement>('[data-spe-resultat]')!;
+    const message = racine.querySelector<HTMLElement>('[data-spe-message]')!;
+
+    const el = (balise: string, texte?: string, classe?: string) => {
+      const n = document.createElement(balise);
+      if (texte) n.textContent = texte;
+      if (classe) n.className = classe;
+      return n;
+    };
+
+    const liste = (items: string[]) => {
+      const ul = el('ul');
+      items.forEach((t) => ul.appendChild(el('li', t)));
+      return ul;
+    };
+
+    const afficher = (support: string, etat: string, expo: string) => {
+      const f = fiches[support];
+      const n = notesEtat[etat];
+      const e = notesExpo[expo];
+      zone.replaceChildren();
+      zone.appendChild(el('h3', f.titre));
+      zone.appendChild(el('h4', 'Quelle peinture ?'));
+      zone.appendChild(el('p', f.peinture));
+      zone.appendChild(el('h4', 'À faire d’abord'));
+      zone.appendChild(liste(f.faire));
+      if (n || e) {
+        zone.appendChild(el('h4', 'Selon votre situation'));
+        if (n) zone.appendChild(el('p', n.texte));
+        if (e) zone.appendChild(el('p', e));
+      }
+      zone.appendChild(el('h4', 'Conditions de pose'));
+      zone.appendChild(liste([
+        'De 5 à 35 °C pour l’air et le support, sous 80 % d’humidité de l’air (NF DTU 59.1) ; beaucoup de fiches visent plutôt de 10 à 25 °C.',
+        'Pas de pluie, pas de plein soleil, pas de vent fort ; attendez que le support soit sec.'
+      ]));
+      const liens: Lien[] = [...f.liens];
+      if (n) n.liens.forEach((l) => { if (!liens.some((x) => x.href === l.href)) liens.push(l); });
+      if (liens.length > 0) {
+        const ul = el('ul', undefined, 'diag__liens');
+        liens.forEach((l) => {
+          const li = el('li');
+          const a = el('a', l.texte);
+          a.setAttribute('href', l.href);
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        zone.appendChild(ul);
+      }
+      zone.appendChild(el('p', 'Cette lecture oriente : la fiche technique du produit choisi fait foi.', 'diag__mention'));
+      zone.hidden = false;
+      zone.focus();
+    };
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const donnees = new FormData(form);
+      const support = String(donnees.get('support') ?? '');
+      const etat = String(donnees.get('etat') ?? '');
+      const expo = String(donnees.get('expo') ?? '');
+      if (!support) {
+        message.textContent = 'Choisissez au moins le support à peindre.';
+        message.hidden = false;
+        zone.hidden = true;
+        return;
+      }
+      message.hidden = true;
+      afficher(support, etat, expo);
+    });
+
+    form.addEventListener('reset', () => {
+      zone.hidden = true;
+      zone.replaceChildren();
+      message.hidden = true;
+    });
+  }
+</script>

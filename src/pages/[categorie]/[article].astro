@@ -6,6 +6,7 @@ import SelecteurMeuble from '../../components/SelecteurMeuble.astro';
 import CalculateurPrix from '../../components/CalculateurPrix.astro';
 import BriefDevis from '../../components/BriefDevis.astro';
 import EstimateurRavalement from '../../components/EstimateurRavalement.astro';
+import SelecteurPeintureExterieure from '../../components/SelecteurPeintureExterieure.astro';
 import '../../styles/article.css';
 import { render } from 'astro:content';
 import { categories } from '../../data/categories';
@@ -85,6 +86,7 @@ const schemaFaq = entry.data.faq && entry.data.faq.length > 0
       {entry.data.widget === 'calculateur-prix' && <CalculateurPrix />}
       {entry.data.widget === 'brief-devis' && <BriefDevis />}
       {entry.data.widget === 'estimateur-ravalement' && <EstimateurRavalement />}
+      {entry.data.widget === 'selecteur-peinture-exterieure' && <SelecteurPeintureExterieure />}
       <div class="prose">
         <Content />
       </div>
