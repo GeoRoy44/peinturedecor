@@ -1,0 +1,48 @@
+---
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{items.length > 0 && (
+  <aside class='sommaire' aria-label='Sommaire de l’article' data-sommaire>
+    <details open>
+      <summary class='sommaire__titre'>Sommaire</summary>
+      <ol class='sommaire__liste'>
+        {items.map((h) => (
+          <li class={`sommaire__item sommaire__item--${h.depth}`}>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  </aside>
+)}
+
+<script>
+  const racine = document.querySelector<HTMLElement>('[data-sommaire]');
+  if (racine) {
+    const details = racine.querySelector<HTMLDetailsElement>('details');
+    if (details && window.matchMedia('(max-width: 979px)').matches) details.open = false;
+
+    const liens = Array.from(racine.querySelectorAll<HTMLAnchorElement>('a'));
+    const cibles = new Map<Element, HTMLAnchorElement>();
+    liens.forEach((a) => {
+      const cible = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (cible) cibles.set(cible, a);
+    });
+
+    if ('IntersectionObserver' in window && cibles.size > 0) {
+      const obs = new IntersectionObserver((entrees) => {
+        entrees.forEach((e) => {
+          if (!e.isIntersecting) return;
+          liens.forEach((l) => l.classList.remove('est-actif'));
+          cibles.get(e.target)?.classList.add('est-actif');
+        });
+      }, { rootMargin: '0px 0px -70% 0px' });
+      cibles.forEach((_, cible) => obs.observe(cible));
+    }
+  }
+</script>

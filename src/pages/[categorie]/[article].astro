@@ -8,6 +8,7 @@ import BriefDevis from '../../components/BriefDevis.astro';
 import EstimateurRavalement from '../../components/EstimateurRavalement.astro';
 import SelecteurPeintureExterieure from '../../components/SelecteurPeintureExterieure.astro';
 import SelecteurBoisExterieur from '../../components/SelecteurBoisExterieur.astro';
+import Sommaire from '../../components/Sommaire.astro';
 import '../../styles/article.css';
 import { render } from 'astro:content';
 import { categories } from '../../data/categories';
@@ -25,7 +26,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props as { entry: Article };
 const cat = categories.find((c) => c.slug === splitId(entry).categorie)!;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const soeurs = (await getArticles(cat.slug)).filter((a) => a.id !== entry.id).slice(0, 4);
 const site = Astro.site!.toString().replace(/\/$/, '');
 const urlComplete = `${site}${urlArticle(entry)}`;
@@ -81,21 +82,26 @@ const schemaFaq = entry.data.faq && entry.data.faq.length > 0
           {entry.data.maj && <> · mis à jour le <time datetime={entry.data.maj.toISOString()}>{dateFr.format(entry.data.maj)}</time></>}
         </p>
       </header>
-      {entry.data.widget === 'diagnostic-humidite' && <DiagnosticHumidite />}
-      {entry.data.widget === 'selecteur-cuisine' && <SelecteurCuisine />}
-      {entry.data.widget === 'selecteur-meuble' && <SelecteurMeuble />}
-      {entry.data.widget === 'calculateur-prix' && <CalculateurPrix />}
-      {entry.data.widget === 'brief-devis' && <BriefDevis />}
-      {entry.data.widget === 'estimateur-ravalement' && <EstimateurRavalement />}
-      {entry.data.widget === 'selecteur-peinture-exterieure' && <SelecteurPeintureExterieure />}
-      {entry.data.widget === 'selecteur-bois-exterieur' && <SelecteurBoisExterieur />}
-      <div class='prose'>
-        <Content />
+      <div class='article__grille'>
+        <div class='article__principal'>
+          {entry.data.widget === 'diagnostic-humidite' && <DiagnosticHumidite />}
+          {entry.data.widget === 'selecteur-cuisine' && <SelecteurCuisine />}
+          {entry.data.widget === 'selecteur-meuble' && <SelecteurMeuble />}
+          {entry.data.widget === 'calculateur-prix' && <CalculateurPrix />}
+          {entry.data.widget === 'brief-devis' && <BriefDevis />}
+          {entry.data.widget === 'estimateur-ravalement' && <EstimateurRavalement />}
+          {entry.data.widget === 'selecteur-peinture-exterieure' && <SelecteurPeintureExterieure />}
+          {entry.data.widget === 'selecteur-bois-exterieur' && <SelecteurBoisExterieur />}
+          <div class='prose'>
+            <Content />
+          </div>
+          <aside class='article__cta'>
+            <p>Et si vous préférez confier le chantier à un professionnel ?</p>
+            <a href='/peintre-en-batiment/' class='btn'>Trouver un peintre <span class='btn__fleche' aria-hidden='true'>→</span></a>
+          </aside>
+        </div>
+        <Sommaire headings={headings} />
       </div>
-      <aside class='article__cta'>
-        <p>Et si vous préférez confier le chantier à un professionnel ?</p>
-        <a href='/peintre-en-batiment/' class='btn'>Trouver un peintre <span class='btn__fleche' aria-hidden='true'>→</span></a>
-      </aside>
     </div>
   </article>
   {soeurs.length > 0 && (

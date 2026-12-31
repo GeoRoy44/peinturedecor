@@ -92,6 +92,7 @@ const expositions = [
     const emplacement = document.querySelector<HTMLElement>('[data-spe-emplacement]');
     if (emplacement) emplacement.replaceWith(racine);
 
+    const boisExt: Lien = { href: '/peinture-facade/peinture-exterieure-bois/', texte: 'Peinture extérieure bois : peinture, lasure ou saturateur' };
     const sousCouche: Lien = { href: '/peindre-un-mur/sous-couche-peinture/', texte: 'Sous-couche : obligatoire ou pas' };
     const preparer: Lien = { href: '/peindre-un-mur/preparer-mur-avant-peinture/', texte: 'Préparer un mur avant de peindre' };
     const cloque: Lien = { href: '/peindre-un-mur/peinture-qui-cloque/', texte: 'Peinture qui cloque : causes et réparation' };
@@ -111,7 +112,7 @@ const expositions = [
           'Selon la fiche, posez une sous-couche sur un bois dense ou tannique, ou un primaire sur un résineux neuf ou l’aubier.',
           'Appliquez deux couches en respectant le délai de recouvrement du produit.'
         ],
-        liens: [sousCouche, preparer]
+        liens: [boisExt, sousCouche, preparer]
       },
       crepi: {
         titre: 'Mur en crépi ou enduit',
