@@ -1,0 +1,11 @@
+:root {
+  --blanc-doux: #FAF6EE;
+}
+
+body .carte,
+body .sources,
+body .faq details,
+body .prose table,
+body .prose .faq-deroulante details {
+  background: var(--blanc-doux);
+}
