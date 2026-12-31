@@ -6,7 +6,7 @@ idPlan: "A018"
 niveau: "fille"
 parent: "peinture-facade"
 date: 2026-12-30
-maj: 2026-12-30
+maj: 2026-12-31
 widget: "selecteur-peinture-exterieure"
 faq:
   - q: "Quelle est la meilleure peinture pour l’extérieur ?"
@@ -50,7 +50,7 @@ Sur le bois, trois finitions se disputent le chantier : la peinture, la lasure e
 
 | Finition | Rendu | À choisir quand | Reprise |
 |---|---|---|---|
-| Peinture | Film opaque, couleur franche, veinage masqué | Volets, portail, porte, fenêtres à colorer | Ponçage, parfois décapage si le film a lâché |
+| Peinture | Film opaque, couleur franche, veinage masqué | Volets, porte, portail, fenêtres à colorer | Ponçage, parfois décapage si le film a lâché |
 | Lasure | Film fin, veinage visible | Bardage, volets, portail dont on garde l’aspect bois | Lavage et ponçage léger, sans décapage |
 | Saturateur ou huile | Pas de film, aspect mat du bois | Bois qui doit rester naturel | Réapplication selon la fiche du produit |
 
@@ -74,6 +74,8 @@ La préparation suit presque toujours le même ordre :
 4. **Isoler** si besoin : une sous-couche glycéro limite les remontées de tanin sur les bois denses et tanniques (Tollens), et Sikkens prévoit un primaire sur un résineux neuf ou sur l’aubier. Pour savoir quand la sous-couche s’impose, lisez [sous-couche peinture : obligatoire ou pas](/peindre-un-mur/sous-couche-peinture/).
 
 Pour la température, l’humidité et les délais de pose, voir la section sur la saison plus bas.
+
+Pour choisir entre peinture, lasure et saturateur selon la pièce, comparer les couleurs et les produits, ou calculer les litres, lisez le guide dédié à la [peinture extérieure bois](/peinture-facade/peinture-exterieure-bois/).
 
 ## Quelle peinture extérieure pour une façade ou un mur ?
 
@@ -308,7 +310,7 @@ Article rédigé le 30 décembre 2026. Les seuils de température viennent du NF
 
 - Service Public, [Règles d’urbanisme pour ravaler ou repeindre une façade](https://www.service-public.gouv.fr/particuliers/vosdroits/F36779)
 - Batirama, [NF DTU 59.1](https://www.batirama.com/article/nf-dtu-591-revetements-de-peinture) et [NF DTU 59.3](https://www.batirama.com/article/nf-dtu-593-peinture-de-sols)
-- Tollens, [fiche peinture extérieure bois](https://www.tollens.com/download/fiche_technique/UOF_BOISPM/1/Peinture+Ext%C3%A9rieure+Bois-fiche_technique.pdf) et [mat ou satin](https://www.tollens.com/conseils/comprendre-la-peinture/peintures-mat-satin)
+- Tollens, [fiche peinture extérieure bois](https://www.tollens.com/download/fiche_technique/UOF_BOISPM/1/Peinture+Ext%C3%A9rieure+Bois-fiche_technique.pdf) et [mat ou satiné](https://www.tollens.com/conseils/comprendre-la-peinture/peintures-mat-satin)
 - Zolpan, [lasure ou peinture pour le bois extérieur](https://www.zolpan.fr/expertises/tous-nos-conseils/bois/lasure-ou-peinture-pour-le-bois-exterieur) et [portail en aluminium](https://www.zolpan.fr/expertises/tous-nos-conseils/metal/comment-renover-et-peindre-un-portail-en-aluminium)
 - Maison Étanche, [peindre sur de l’aluminium](https://www.maison-etanche.com/fr/blog/quelle-peinture-pour-peindre-sur-de-laluminium)
 - Travaux.com, [Prix du ravalement de façade](https://www.travaux.com/construction-renovation-maison/guide-des-prix/prix-du-ravalement-de-facade)
