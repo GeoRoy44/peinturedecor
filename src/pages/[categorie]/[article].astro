@@ -7,6 +7,7 @@ import CalculateurPrix from '../../components/CalculateurPrix.astro';
 import BriefDevis from '../../components/BriefDevis.astro';
 import EstimateurRavalement from '../../components/EstimateurRavalement.astro';
 import SelecteurPeintureExterieure from '../../components/SelecteurPeintureExterieure.astro';
+import SelecteurBoisExterieur from '../../components/SelecteurBoisExterieur.astro';
 import '../../styles/article.css';
 import { render } from 'astro:content';
 import { categories } from '../../data/categories';
@@ -64,18 +65,18 @@ const schemaFaq = entry.data.faq && entry.data.faq.length > 0
   : null;
 ---
 <Base title={`${entry.data.title} – PeintureDécor.fr`} description={entry.data.description}>
-  <script type="application/ld+json" set:html={JSON.stringify(fil)} />
-  <script type="application/ld+json" set:html={JSON.stringify(schemaArticle)} />
-  {schemaFaq && <script type="application/ld+json" set:html={JSON.stringify(schemaFaq)} />}
-  <article class="section">
-    <div class="container article">
-      <nav class="fil" aria-label="Fil d'Ariane">
-        <a href="/">Accueil</a> / <a href={`/${cat.slug}/`}>{cat.titre}</a> / {entry.data.title}
+  <script type='application/ld+json' set:html={JSON.stringify(fil)} />
+  <script type='application/ld+json' set:html={JSON.stringify(schemaArticle)} />
+  {schemaFaq && <script type='application/ld+json' set:html={JSON.stringify(schemaFaq)} />}
+  <article class='section'>
+    <div class='container article'>
+      <nav class='fil' aria-label='Fil d’Ariane'>
+        <a href='/'>Accueil</a> / <a href={`/${cat.slug}/`}>{cat.titre}</a> / {entry.data.title}
       </nav>
-      <header class="article__entete">
-        <span class="hero__kicker">{cat.titre}</span>
+      <header class='article__entete'>
+        <span class='hero__kicker'>{cat.titre}</span>
         <h1>{entry.data.title}</h1>
-        <p class="article__meta">
+        <p class='article__meta'>
           Publié le <time datetime={entry.data.date.toISOString()}>{dateFr.format(entry.data.date)}</time>
           {entry.data.maj && <> · mis à jour le <time datetime={entry.data.maj.toISOString()}>{dateFr.format(entry.data.maj)}</time></>}
         </p>
@@ -87,20 +88,21 @@ const schemaFaq = entry.data.faq && entry.data.faq.length > 0
       {entry.data.widget === 'brief-devis' && <BriefDevis />}
       {entry.data.widget === 'estimateur-ravalement' && <EstimateurRavalement />}
       {entry.data.widget === 'selecteur-peinture-exterieure' && <SelecteurPeintureExterieure />}
-      <div class="prose">
+      {entry.data.widget === 'selecteur-bois-exterieur' && <SelecteurBoisExterieur />}
+      <div class='prose'>
         <Content />
       </div>
-      <aside class="article__cta">
+      <aside class='article__cta'>
         <p>Et si vous préférez confier le chantier à un professionnel ?</p>
-        <a href="/peintre-en-batiment/" class="btn">Trouver un peintre <span class="btn__fleche" aria-hidden="true">→</span></a>
+        <a href='/peintre-en-batiment/' class='btn'>Trouver un peintre <span class='btn__fleche' aria-hidden='true'>→</span></a>
       </aside>
     </div>
   </article>
   {soeurs.length > 0 && (
-    <section class="section">
-      <div class="container">
+    <section class='section'>
+      <div class='container'>
         <h2>À lire aussi</h2>
-        <div class="cartes">
+        <div class='cartes'>
           {soeurs.map((a) => (
             <a href={urlArticle(a)} class={`carte carte--${cat.variante}`}>
               <h3>{a.data.title}</h3>

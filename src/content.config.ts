@@ -12,7 +12,7 @@ const articles = defineCollection({
     parent: z.string().optional(),
     date: z.coerce.date(),
     maj: z.coerce.date().optional(),
-    widget: z.enum(['diagnostic-humidite', 'selecteur-cuisine', 'selecteur-meuble', 'calculateur-prix', 'brief-devis', 'estimateur-ravalement', 'selecteur-peinture-exterieure']).optional(),
+    widget: z.enum(['diagnostic-humidite', 'selecteur-cuisine', 'selecteur-meuble', 'calculateur-prix', 'brief-devis', 'estimateur-ravalement', 'selecteur-peinture-exterieure', 'selecteur-bois-exterieur']).optional(),
     faq: z.array(z.object({ q: z.string(), r: z.string() })).optional(),
     draft: z.boolean().default(false)
   })

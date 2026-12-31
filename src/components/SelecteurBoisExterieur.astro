@@ -1,0 +1,318 @@
+---
+import '../styles/diagnostic-humidite.css';
+
+const pieces = [
+  { v: 'menuiserie', t: 'Volets, porte ou fenêtres' },
+  { v: 'portail', t: 'Portail ou clôture' },
+  { v: 'bardage', t: 'Bardage ou abri de jardin' },
+  { v: 'terrasse', t: 'Terrasse ou bois de sol' }
+];
+
+const etats = [
+  { v: 'brut', t: 'Bois brut, neuf ou grisé, jamais traité' },
+  { v: 'peint', t: 'Ancienne peinture qui tient bien' },
+  { v: 'ecaille', t: 'Peinture ou lasure qui s’écaille ou cloque' },
+  { v: 'lasure', t: 'Ancienne lasure ou ancien vernis' },
+  { v: 'humide', t: 'Bois humide, noirci ou moussu' }
+];
+
+const essences = [
+  { v: 'resineux', t: 'Résineux (pin, sapin, épicéa)' },
+  { v: 'tannique', t: 'Chêne ou châtaignier' },
+  { v: 'exotique', t: 'Bois exotique (iroko, doussié…)' },
+  { v: 'inconnu', t: 'Je ne sais pas' }
+];
+
+const rendus = [
+  { v: 'opaque', t: 'Une couleur couvrante' },
+  { v: 'veinage', t: 'Garder le veinage visible' },
+  { v: 'naturel', t: 'Un aspect naturel, sans film' }
+];
+
+const surfaces = [
+  { v: '5', t: 'Environ 5 m²' },
+  { v: '10', t: 'Environ 10 m²' },
+  { v: '20', t: 'Environ 20 m²' },
+  { v: '50', t: 'Environ 50 m²' }
+];
+---
+<noscript>
+  <p class='diag-noscript'>Le sélecteur demande JavaScript. En résumé : peinture microporeuse pour une couleur opaque, lasure pour garder le veinage, saturateur pour une terrasse ; bois sec (moins de 18 % d’humidité), poncé et dépoussiéré, sous-couche si le bois est tannique ou exotique, deux couches de finition par temps sec et doux.</p>
+</noscript>
+
+<section class='diag' data-sbe aria-labelledby='sbe-titre' hidden>
+  <span class='hero__kicker'>Outil gratuit</span>
+  <h2 id='sbe-titre'>Quel produit pour votre bois extérieur ?</h2>
+  <p class='diag__intro'>Répondez à quatre questions pour connaître la famille de produit, la préparation et la quantité à prévoir. Cet outil oriente : la fiche technique du produit fait foi.</p>
+
+  <form class='diag__form' novalidate>
+    <fieldset class='diag__question'>
+      <legend>1. Que voulez-vous peindre ou protéger ?</legend>
+      <div class='diag__options'>
+        {pieces.map((o) => (
+          <label class='diag__option'>
+            <input type='radio' name='piece' value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class='diag__question'>
+      <legend>2. Dans quel état est le bois ?</legend>
+      <div class='diag__options'>
+        {etats.map((o) => (
+          <label class='diag__option'>
+            <input type='radio' name='etat' value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class='diag__question'>
+      <legend>3. Quelle essence de bois ?</legend>
+      <div class='diag__options'>
+        {essences.map((o) => (
+          <label class='diag__option'>
+            <input type='radio' name='essence' value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class='diag__question'>
+      <legend>4. Quel rendu souhaitez-vous ?</legend>
+      <div class='diag__options'>
+        {rendus.map((o) => (
+          <label class='diag__option'>
+            <input type='radio' name='rendu' value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class='diag__question'>
+      <legend>Surface à traiter (facultatif)</legend>
+      <div class='diag__options'>
+        {surfaces.map((o) => (
+          <label class='diag__option'>
+            <input type='radio' name='surface' value={o.v} />
+            <span>{o.t}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class='diag__actions'>
+      <button type='submit' class='btn btn--sauge'>Voir le produit adapté <span class='btn__fleche' aria-hidden='true'>→</span></button>
+      <button type='reset' class='btn btn--ghost'>Recommencer</button>
+    </div>
+  </form>
+
+  <p class='diag__message' data-sbe-message role='status' hidden></p>
+  <div class='diag__resultat' data-sbe-resultat tabindex='-1' aria-live='polite' hidden></div>
+</section>
+
+<script>
+  type Lien = { href: string; texte: string };
+  type Famille = 'peinture' | 'lasure' | 'saturateur';
+
+  const racine = document.querySelector<HTMLElement>('[data-sbe]');
+  if (racine) {
+    racine.hidden = false;
+    const emplacement = document.querySelector<HTMLElement>('[data-sbe-emplacement]');
+    if (emplacement) emplacement.replaceWith(racine);
+
+    const rendements: Record<Famille, number> = { peinture: 10, lasure: 12, saturateur: 7 };
+    const noms: Record<Famille, string> = { peinture: 'Peinture microporeuse', lasure: 'Lasure', saturateur: 'Saturateur' };
+
+    const liensSupport: Lien = { href: '/peinture-facade/peinture-exterieure/', texte: 'Peinture extérieure selon le support' };
+    const sousCouche: Lien = { href: '/peindre-un-mur/sous-couche-peinture/', texte: 'Sous-couche : obligatoire ou pas' };
+    const preparer: Lien = { href: '/peindre-un-mur/preparer-mur-avant-peinture/', texte: 'Préparer un mur avant de peindre' };
+    const cloque: Lien = { href: '/peindre-un-mur/peinture-qui-cloque/', texte: 'Peinture qui cloque : causes et réparation' };
+    const devis: Lien = { href: '/peintre-en-batiment/devis-peinture/', texte: 'Lire et comparer un devis' };
+    const prixM2: Lien = { href: '/peintre-en-batiment/prix-peintre-au-m2/', texte: 'Prix d’un peintre au m²' };
+    const peintre: Lien = { href: '/peintre-en-batiment/', texte: 'Trouver un peintre en bâtiment' };
+
+    const titres: Record<string, string> = {
+      menuiserie: 'Volets, porte ou fenêtres',
+      portail: 'Portail ou clôture',
+      bardage: 'Bardage ou abri de jardin',
+      terrasse: 'Terrasse ou bois de sol'
+    };
+
+    const textesFamille: Record<Famille, string> = {
+      peinture: 'Une peinture microporeuse et filmogène, prévue pour l’extérieur : le bois respire, le film bloque la pluie et protège des insectes et des champignons. Satinée ou brillante pour une menuiserie, mate pour masquer des irrégularités du support.',
+      lasure: 'Une lasure : film fin, partiellement absorbé par le bois, qui laisse le veinage visible. Sous une exposition intense aux UV, une finition opaque résiste mieux qu’une lasure, selon la Fédération française du bâtiment.',
+      saturateur: 'Un saturateur ou une huile : pas de film, donc pas d’écaillage sous les pas. L’entretien consiste à repasser une couche, sans ponçage.'
+    };
+
+    const etapesEtat: Record<string, string[]> = {
+      brut: [
+        'Lessivez avec un dégraissant (saleté, mousse, graisse) et laissez sécher.',
+        'Poncez dans le sens du fil, rebouchez les fissures à la pâte à bois, dépoussiérez.',
+        'Sur un bois brut neuf exposé à des conditions difficiles, Tollens conseille d’attendre qu’il ait traversé les quatre saisons avant d’appliquer.'
+      ],
+      peint: [
+        'Contrôlez l’adhérence avec le test du ruban : l’ancienne peinture doit être adhérente et non farinante.',
+        'Nettoyez puis dépolissez au papier de grain 120, comme le demande la fiche Syntilor.',
+        'Retirez tout ce qui n’adhère plus avant de peindre.'
+      ],
+      ecaille: [
+        'Retirez ce qui n’adhère plus ; si l’ancien film est craquelé, décapez.',
+        'Poncez, dépoussiérez et rebouchez.',
+        'Cherchez la cause (humidité, support) avant de repeindre.'
+      ],
+      lasure: [
+        'Sur une ancienne lasure, Sikkens demande un test de détrempe à l’alcool à brûler avant de recouvrir.',
+        'Lessivez, poncez légèrement et dépoussiérez.'
+      ],
+      humide: [
+        'Ne peignez pas sur du bois humide : visez moins de 18 % d’humidité (DTU 59.1, cité par V33) et attendez au moins 48 heures après une pluie.',
+        'Traitez les mousses et les verdissures, puis cherchez l’origine de l’humidité.',
+        'Un humidimètre à bois donne la mesure.'
+      ]
+    };
+
+    const form = racine.querySelector<HTMLFormElement>('.diag__form')!;
+    const zone = racine.querySelector<HTMLElement>('[data-sbe-resultat]')!;
+    const message = racine.querySelector<HTMLElement>('[data-sbe-message]')!;
+
+    const el = (balise: string, texte?: string, classe?: string) => {
+      const n = document.createElement(balise);
+      if (texte) n.textContent = texte;
+      if (classe) n.className = classe;
+      return n;
+    };
+
+    const liste = (items: string[]) => {
+      const ul = el('ul');
+      items.forEach((t) => ul.appendChild(el('li', t)));
+      return ul;
+    };
+
+    const choisirFamille = (piece: string, rendu: string): Famille => {
+      if (piece === 'terrasse') return 'saturateur';
+      if (rendu === 'opaque') return 'peinture';
+      return 'lasure';
+    };
+
+    const litres = (surface: number, famille: Famille) => {
+      const l = Math.ceil(((surface * 2) / rendements[famille]) * 10) / 10;
+      return l.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    };
+
+    const notesFamille = (piece: string, rendu: string, etat: string): string[] => {
+      const notes: string[] = [];
+      if (piece === 'terrasse' && rendu === 'opaque') {
+        notes.push('Samse déconseille la peinture sur des lames de terrasse (piétinement) : optez pour un dégriseur, un saturateur ou une huile.');
+      }
+      if (piece === 'terrasse' && rendu !== 'opaque') {
+        notes.push('Tollens préconise un saturateur pour une terrasse : il pénètre les fibres et prévient le grisaillement.');
+      }
+      if (piece !== 'terrasse' && rendu === 'naturel') {
+        notes.push('Le saturateur, sans film, est surtout prévu pour les terrasses ; sur une menuiserie ou un bardage, une lasure incolore ou claire garde l’aspect du bois.');
+      }
+      if (etat === 'lasure' && piece === 'terrasse') {
+        notes.push('Un bois lasuré ne reçoit pas de saturateur sans décapage complet, selon Oléobois.');
+      }
+      if (etat === 'peint' && rendu !== 'opaque') {
+        notes.push('Pour retrouver le veinage, il faut en général décaper l’ancienne peinture : une lasure transparente ne la masque pas.');
+      }
+      return notes;
+    };
+
+    const noteEssence = (essence: string, rendu: string): string => {
+      if (essence === 'tannique') {
+        return rendu === 'opaque'
+          ? 'Chêne ou châtaignier : le tanin remonte et jaunit la finition (une peinture blanche peut finir beige). Posez une sous-couche anti-tanin, en deux couches en extérieur selon Syntilor.'
+          : 'Chêne ou châtaignier : pour une finition transparente, la sous-couche n’est en général pas nécessaire, sauf traces de tanin importantes.';
+      }
+      if (essence === 'exotique') {
+        return 'Bois exotique : poncez et dégraissez à l’acétone avant la sous-couche (V33). Un bois gras ou glacé adhère mal ; certains fabricants demandent de le laisser vieillir plusieurs mois aux intempéries (Owatrol).';
+      }
+      if (essence === 'resineux') {
+        return 'Résineux neuf ou aubier : prévoyez un primaire, selon la fiche du produit (Sikkens).';
+      }
+      return 'Essence inconnue : identifiez-la si possible. Le chêne et le châtaignier appellent une sous-couche anti-tanin, les bois exotiques un dégraissage.';
+    };
+
+    const afficher = (piece: string, etat: string, essence: string, rendu: string, surface: number) => {
+      const famille = choisirFamille(piece, rendu);
+      zone.replaceChildren();
+      zone.appendChild(el('h3', titres[piece]));
+      zone.appendChild(el('h4', 'Quelle famille de produit ?'));
+      zone.appendChild(el('p', textesFamille[famille]));
+      notesFamille(piece, rendu, etat).forEach((t) => zone.appendChild(el('p', t)));
+
+      if (etapesEtat[etat]) {
+        zone.appendChild(el('h4', 'À faire d’abord'));
+        zone.appendChild(liste(etapesEtat[etat]));
+      }
+
+      zone.appendChild(el('h4', 'Selon votre essence'));
+      zone.appendChild(el('p', noteEssence(essence, rendu)));
+
+      if (surface > 0) {
+        zone.appendChild(el('h4', 'Quelle quantité prévoir ?'));
+        zone.appendChild(el('p', `Pour environ ${surface} m² en deux couches, avec des rendements indicatifs de calculateur en ligne (novembre 2026) :`));
+        const familles: Famille[] = ['peinture', 'lasure', 'saturateur'];
+        zone.appendChild(liste(familles.map((f) => {
+          const marque = f === famille ? ' (votre cas)' : '';
+          return `${noms[f]} à ${rendements[f]} m²/L : ${litres(surface, f)} L${marque}`;
+        })));
+        zone.appendChild(el('p', 'Le rendement exact figure sur le pot et baisse sur un bois rugueux, neuf ou très sec.'));
+      }
+
+      zone.appendChild(el('h4', 'Conditions de pose'));
+      zone.appendChild(liste([
+        'Moins de 18 % d’humidité du bois (DTU 59.1, cité par V33).',
+        'Journée sèche et douce, hors plein soleil, pluie et rosée ; la plage de température dépend de la fiche du produit.',
+        'En général une sous-couche si le bois l’exige, puis deux couches de finition.'
+      ]));
+
+      const liens: Lien[] = [liensSupport, sousCouche, preparer];
+      if (etat === 'ecaille') liens.push(cloque);
+      liens.push(prixM2, devis, peintre);
+      const ul = el('ul', undefined, 'diag__liens');
+      liens.forEach((l) => {
+        const li = el('li');
+        const a = el('a', l.texte);
+        a.setAttribute('href', l.href);
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      zone.appendChild(ul);
+      zone.appendChild(el('p', 'Cette lecture oriente : la fiche technique du produit choisi fait foi.', 'diag__mention'));
+      zone.hidden = false;
+      zone.focus();
+    };
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const donnees = new FormData(form);
+      const piece = String(donnees.get('piece') ?? '');
+      const etat = String(donnees.get('etat') ?? '');
+      const essence = String(donnees.get('essence') ?? '');
+      const rendu = String(donnees.get('rendu') ?? '');
+      const surface = Number(String(donnees.get('surface') ?? '0'));
+      if (!piece || !rendu) {
+        message.textContent = 'Choisissez au moins la pièce à traiter et le rendu souhaité.';
+        message.hidden = false;
+        zone.hidden = true;
+        return;
+      }
+      message.hidden = true;
+      afficher(piece, etat, essence, rendu, surface);
+    });
+
+    form.addEventListener('reset', () => {
+      zone.hidden = true;
+      zone.replaceChildren();
+      message.hidden = true;
+    });
+  }
+</script>
