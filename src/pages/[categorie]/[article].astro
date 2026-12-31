@@ -9,6 +9,7 @@ import EstimateurRavalement from '../../components/EstimateurRavalement.astro';
 import SelecteurPeintureExterieure from '../../components/SelecteurPeintureExterieure.astro';
 import SelecteurBoisExterieur from '../../components/SelecteurBoisExterieur.astro';
 import Sommaire from '../../components/Sommaire.astro';
+import FaqDeroulante from '../../components/FaqDeroulante.astro';
 import '../../styles/article.css';
 import { render } from 'astro:content';
 import { categories } from '../../data/categories';
@@ -119,4 +120,5 @@ const schemaFaq = entry.data.faq && entry.data.faq.length > 0
       </div>
     </section>
   )}
+  <FaqDeroulante />
 </Base>

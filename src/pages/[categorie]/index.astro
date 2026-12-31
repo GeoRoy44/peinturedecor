@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import HeroAnime from '../../components/HeroAnime.astro';
+import FaqDeroulante from '../../components/FaqDeroulante.astro';
 import '../../styles/article.css';
 import '../../styles/outils.css';
 import { getCollection, render } from 'astro:content';
@@ -85,4 +86,5 @@ const h1 = mere ? mere.data.h1 : cat.h1;
       </div>
     </div>
   </section>
+  <FaqDeroulante />
 </Base>

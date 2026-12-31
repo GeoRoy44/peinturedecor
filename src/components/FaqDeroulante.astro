@@ -1,0 +1,57 @@
+<script>
+  const normaliser = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+  document.querySelectorAll<HTMLElement>('.prose').forEach((prose) => {
+    const titre = Array.from(prose.querySelectorAll('h2')).find((h) =>
+      /^(questions? frequentes?|faq)/.test(normaliser(h.textContent ?? ''))
+    );
+    if (!titre) return;
+
+    const noeuds: Element[] = [];
+    let suivant = titre.nextElementSibling;
+    while (suivant && suivant.tagName !== 'H2') {
+      noeuds.push(suivant);
+      suivant = suivant.nextElementSibling;
+    }
+
+    const premier = noeuds.find((n) => n.tagName === 'H3');
+    if (!premier) return;
+
+    const conteneur = document.createElement('div');
+    conteneur.className = 'faq-deroulante';
+    premier.before(conteneur);
+
+    let courant: HTMLDetailsElement | null = null;
+    for (const n of noeuds) {
+      if (n.tagName === 'H3') {
+        courant = document.createElement('details');
+        const resume = document.createElement('summary');
+        resume.appendChild(n);
+        courant.appendChild(resume);
+        conteneur.appendChild(courant);
+      } else if (courant) {
+        courant.appendChild(n);
+      }
+    }
+  });
+</script>
+
+<style is:global>
+  .prose .faq-deroulante details {
+    margin: 0 0 .7rem; background: #fff; border-left: 4px solid var(--sauge);
+    border-radius: 0 var(--radius) var(--radius) 0; box-shadow: var(--shadow);
+  }
+  .prose .faq-deroulante summary {
+    position: relative; cursor: pointer; list-style: none;
+    padding: .9rem 2.6rem .9rem 1.1rem;
+  }
+  .prose .faq-deroulante summary::-webkit-details-marker { display: none; }
+  .prose .faq-deroulante summary::after {
+    content: '+'; position: absolute; right: 1.1rem; top: .65rem;
+    font-size: 1.5rem; line-height: 1; color: var(--terracotta);
+  }
+  .prose .faq-deroulante details[open] > summary::after { content: '–'; }
+  .prose .faq-deroulante summary h3 { display: inline; margin: 0; font-size: 1.05rem; }
+  .prose .faq-deroulante details > p { padding: 0 1.1rem; }
+  .prose .faq-deroulante details > p:last-child { padding-bottom: .4rem; }
+</style>
